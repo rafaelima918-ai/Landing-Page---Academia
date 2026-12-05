@@ -1,0 +1,1137 @@
+/* ===== CONFIGURAÇÃO GERAL DA ACADEMIA ===== */
+.pagina_academia {
+  font-size: 16px;
+}
+/* ===== BASE: padrões gerais da página ===== */
+
+/* Padding e borda entram na largura */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Rolagem suave ao clicar nos links do menu */
+.rolagem_pagina {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Estilo geral da página */
+.pagina_academia {
+  font-family: "Roboto", sans-serif;
+  background: #0b0b0d;
+  color: #f2f2f2;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Imagens nunca passam da largura da tela */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Remove as bolinhas das listas */
+ul {
+  list-style: none;
+}
+
+/* Links herdam a cor do texto e ficam sem sublinhado */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Conteiner */
+.conteiner {
+  width: min(1120px, 100% - 40px);
+  margin-inline: auto;
+}
+
+/* ===== TIPOGRAFIA: títulos e textos ===== */
+
+/* Estilo comum a todos os títulos e ao logo */
+h1,
+h2,
+h3,
+.logo {
+  font-family: "Montserrat", sans-serif;
+  text-transform: uppercase;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+/* Tamanhos com clamp(mínimo, ideal, máximo) */
+h1 {
+  font-size: clamp(38.4px, 7vw, 72px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+h1 span {
+  color: #c6ff00;
+}
+h2 {
+  font-size: clamp(27.2px, 4.5vw, 38.4px);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+h3 {
+  font-size: 22.4px;
+  font-weight: 700;
+}
+
+/* Etiqueta */
+.etiqueta {
+  display: inline-block;
+  color: #c6ff00;
+  font-size: 12.8px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+/* ===== BOTÕES ===== */
+
+/* Botão padrão */
+.botao {
+  display: inline-block;
+  background: #c6ff00;
+  color: #000000;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 50px;
+  border: 2px solid #c6ff00;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    color 0.2s;
+  min-height: 48px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Versão só com contorno (botão secundário) */
+.botao_contorno {
+  background: transparent;
+  color: #f2f2f2;
+  border-color: #444444;
+}
+
+/* Versão pequena (usada no menu) */
+.botao_agendamento {
+  padding: 9px 20px;
+  font-size: 14.4px;
+  min-height: 44px;
+}
+
+/* Versão escura (usada na faixa verde da chamada final) */
+.botao_escuro {
+  background: #000000;
+  color: #c6ff00;
+  border-color: #000000;
+}
+
+/* Ao passar o mouse (só em telas com mouse, para não "grudar" no celular) */
+@media (hover: hover) {
+  .botao:hover {
+    background: #a8d900;
+    border-color: #a8d900;
+    transform: translateY(-2px);
+  }
+
+  .botao_contorno:hover {
+    background: #c6ff00;
+    color: #000000;
+    border-color: #c6ff00;
+  }
+
+  .botao_escuro:hover {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+  }
+}
+
+/* Ao tocar (celular): efeito só enquanto o dedo está apertando */
+.botao:active {
+  background: #a8d900;
+  border-color: #a8d900;
+  transform: scale(0.97);
+}
+.botao_contorno:active {
+  background: #c6ff00;
+  border-color: #c6ff00;
+  color: #000000;
+}
+.botao_escuro:active {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+}
+
+/* ===== CABEÇALHO E MENU ===== */
+
+/* Cabeçalho fixo no topo da tela, acima de todo o conteúdo (z-index) */
+.cabecalho {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+
+/* Quando a página é rolada, o JavaScript adiciona a classe "rolado" */
+.cabecalho_rolado {
+  background: rgba(11, 11, 13, 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Linha do cabeçalho */
+.conteudo_cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+/* Logo */
+.logo {
+  font-size: 25.6px;
+  font-weight: 800;
+}
+.logo span {
+  color: #c6ff00;
+}
+
+/* Menu no computador */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.link_navegacao {
+  font-size: 15.2px;
+  font-weight: 500;
+  color: #a0a0ab;
+  transition: color 0.2s;
+}
+@media (hover: hover) {
+  .link_navegacao:hover {
+    color: #c6ff00;
+  }
+}
+
+/* Botão hambúrguer */
+.botao_menu {
+  display: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Os 3 tracinhos do hambúrguer */
+.botao_menu span {
+  width: 26px;
+  height: 3px;
+  background: #f2f2f2;
+  border-radius: 2px;
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+}
+
+/* Quando o menu está aberto, os tracinhos formam um "X" */
+.botao_menu_aberto span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.botao_menu_aberto span:nth-child(2) {
+  opacity: 0;
+}
+.botao_menu_aberto span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* ===== SUBMENU MODALIDADES ===== */
+
+/* Item do menu que guarda o botão e a lista suspensa */
+.item_navegacao {
+  position: relative;
+}
+
+/* Botão "Modalidades": parece um link do menu */
+.botao_modalidades {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Setinha ao lado do texto (gira quando o submenu abre) */
+.seta_modalidades {
+  width: 6.4px;
+  height: 6.4px;
+  margin: -2.4px 0 0 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.25s;
+}
+
+/* Lista suspensa: escondida, abaixo do botão. O padding-top evita um "buraco" que fecharia o menu */
+.lista_modalidades {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 5;
+  width: 272px;
+  padding-top: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    visibility 0.25s;
+}
+
+/* Caixa visível da lista */
+.grade_modalidades {
+  padding: 8px;
+  background: rgba(20, 20, 24, 0.98);
+  border: 1px solid #2a2a32;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Cada modalidade da lista */
+.link_modalidade {
+  display: block;
+  padding: 10.4px 14.4px;
+  border-radius: 10px;
+  font-size: 14.4px;
+  font-weight: 500;
+  color: #f2f2f2;
+  transition: opacity 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Modalidade fica levemente transparente ao passar o mouse ou tocar */
+@media (hover: hover) {
+  .link_modalidade:hover {
+    opacity: 0.6;
+  }
+}
+.link_modalidade:active {
+  opacity: 0.6;
+}
+
+/* Abre ao passar o mouse (computador), com o teclado (Tab) ou ao clicar (tablet) */
+@media (min-width: 601px) {
+  .modalidades_abertas,
+  .item_modalidades:has(:focus-visible) .lista_modalidades {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+
+  .seta_modalidades_aberta {
+    transform: rotate(-135deg);
+  }
+}
+@media (hover: hover) and (min-width: 601px) {
+  .item_modalidades:hover .lista_modalidades {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+
+  .item_modalidades:hover .seta_modalidades {
+    transform: rotate(-135deg);
+  }
+  .item_modalidades:hover .botao_modalidades {
+    color: #c6ff00;
+  }
+}
+
+/* ===== TOPO: primeira tela ===== */
+
+/* Ocupa a tela inteira */
+.apresentacao_academia {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 110px 0 60px;
+  background:
+    linear-gradient(90deg, rgba(11, 11, 13, 0.95) 20%, rgba(11, 11, 13, 0.55)),
+    url("https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1600&q=70")
+      center / cover no-repeat;
+}
+
+/* Texto abaixo do título */
+.descricao_academia {
+  max-width: 520px;
+  color: #d0d0d6;
+  margin: 22px 0 30px;
+  font-size: 17px;
+}
+
+/* Botões lado a lado (quebram de linha se faltar espaço) */
+.acoes_agendamento {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Números de destaque (+800 alunos, etc.) */
+.indicadores_academia {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-top: 52px;
+}
+.indicadores_academia li {
+  text-align: center;
+}
+.indicadores_academia strong {
+  display: block;
+  font-family: "Montserrat", sans-serif;
+  font-size: 30.4px;
+  color: #c6ff00;
+  line-height: 1;
+}
+.indicadores_academia span {
+  font-size: 13.6px;
+  color: #a0a0ab;
+}
+
+/* ===== SEÇÕES: estilo comum ===== */
+
+/* Espaçamento vertical padrão entre seções */
+.secao {
+  padding: 90px 0;
+}
+
+/* Variação com fundo cinza escuro (seção de planos) */
+.secao_planos {
+  background: #141418;
+}
+
+/* Cabeçalho da seção */
+.cabecalho_secao {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 50px;
+}
+.cabecalho_secao p {
+  color: #a0a0ab;
+}
+
+/* ===== SOBRE: foto e texto ===== */
+
+/* Duas colunas no computador */
+.sobre_academia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+/* Foto com proporção 4:3 (mais baixa) e cantos arredondados */
+.foto_estrutura img {
+  border-radius: 14px;
+  aspect-ratio: 4 / 3;
+  max-height: 416px;
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: auto;
+  border: 1px solid #2a2a32;
+}
+
+.historia_academia p {
+  color: #a0a0ab;
+  margin-bottom: 14px;
+}
+
+/* Lista de diferenciais com "✓" verde antes de cada item */
+.diferenciais {
+  margin-top: 24px;
+  display: grid;
+  gap: 12px;
+}
+.diferenciais li {
+  padding-left: 30px;
+  position: relative;
+  font-weight: 500;
+}
+.diferenciais li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #c6ff00;
+  font-weight: 700;
+}
+
+/* ===== PLANOS: preços ===== */
+
+/* 3 cards lado a lado, todos com a mesma altura */
+.planos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Card do plano */
+.plano {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items:flex-start;
+  background: #1a1a20;
+  border: 1px solid #2a2a32;
+  border-radius: 14px;
+  padding: 36px 28px;
+}
+
+/* Plano em destaque (Premium) */
+.plano_destaque {
+  border-color: #c6ff00;
+  transform: scale(1.04);
+  box-shadow: 0 10px 40px rgba(198, 255, 0, 0.12);
+}
+
+/* Selo "Mais escolhido" no topo do card */
+.selo_plano {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #c6ff00;
+  color: #000000;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 16px;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+.descricao_plano {
+  color: #a0a0ab;
+  font-size: 15.2px;
+  margin-top: 6px;
+}
+
+/* Preço grande em verde */
+.preco_plano {
+  font-family: "Montserrat", sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  margin: 20px 0;
+  color: #c6ff00;
+  line-height: 1;
+}
+.preco_plano small {
+  font-size: 20.8px;
+  margin-right: 4px;
+}
+.preco_plano span {
+  font-size: 16px;
+  color: #a0a0ab;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+}
+
+/* Lista de benefícios */
+.plano ul {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex: 1;
+}
+.plano li {
+  padding-left: 26px;
+  position: relative;
+  font-size: 15.2px;
+}
+.plano li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #c6ff00;
+  font-weight: 700;
+}
+
+/* ===== DEPOIMENTOS ===== */
+
+/* 3 cards lado a lado */
+.depoimentos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.depoimento {
+  background: #1a1a20;
+  border: 1px solid #2a2a32;
+  border-radius: 14px;
+  padding: 30px;
+}
+
+/* Estrelinhas verdes */
+.estrelas {
+  color: #c6ff00;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+.depoimento blockquote {
+  color: #d8d8de;
+  margin-bottom: 20px;
+}
+
+/* Nome e tempo de aluno */
+.depoimento figcaption {
+  font-size: 14.4px;
+  color: #a0a0ab;
+}
+.depoimento figcaption strong {
+  color: #f2f2f2;
+}
+
+/* ===== CHAMADA FINAL ===== */
+
+/* Faixa verde com texto preto centralizado */
+.chamada {
+  background: #c6ff00;
+  color: #000000;
+  padding: 70px 0;
+  text-align: center;
+}
+.chamada h2 {
+  margin-bottom: 10px;
+}
+.chamada p {
+  margin-bottom: 28px;
+  font-weight: 500;
+}
+
+/* ===== LOCALIZAÇÃO: endereço e mapa ===== */
+
+/* Duas colunas */
+.localizacao {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* Lista de endereço, horário e telefone */
+.lista_contatos {
+  display: grid;
+  gap: 22px;
+  margin-top: 26px;
+}
+.lista_contatos strong {
+  display: block;
+  color: #c6ff00;
+  font-size: 12.8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.lista_contatos span {
+  color: #d8d8de;
+}
+
+/* Mapa com cantos arredondados e tom levemente escurecido (combina com o tema) */
+.mapa_academia iframe {
+  width: 100%;
+  height: 380px;
+  border: 0;
+  border-radius: 14px;
+  filter: grayscale(0.4) contrast(1.05);
+}
+
+/* ===== RODAPÉ ===== */
+.rodape {
+  border-top: 1px solid #222222;
+  padding: 30px 0;
+}
+
+/* Logo à esquerda e direitos à direita (quebra de linha se faltar espaço) */
+.conteudo_rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.rodape p {
+  color: #a0a0ab;
+  font-size: 13.6px;
+}
+
+/* ===== WHATSAPP FLUTUANTE ===== */
+
+/* Bolinha verde fixa no canto inferior direito */
+.whatsapp_flutuante {
+  position: fixed;
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+  animation: pulsar 2.2s infinite;
+}
+
+/* Animação */
+@keyframes pulsar {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(11, 11, 13, 0.98);
+  }
+}
+
+/* ===== ANIMAÇÃO AO ROLAR ===== */
+.animacao_entrada {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+}
+.elemento_visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* O plano em destaque mantém o tamanho maior depois de aparecer */
+.plano_destaque_visivel {
+  transform: scale(1.04);
+}
+
+/* Respeita quem desativou animações no aparelho (acessibilidade) */
+@media (prefers-reduced-motion: reduce) {
+  .rolagem_pagina {
+    scroll-behavior: auto;
+  }
+  .animacao_entrada {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .whatsapp_flutuante {
+    animation: none;
+  }
+}
+
+/* Colunas do grid sem estourar */
+.sobre_academia > *,
+.localizacao > *,
+.planos > *,
+.depoimentos > * {
+  min-width: 0;
+}
+
+/* ===== RESPONSIVO: tablet e celular ===== */
+
+/* TABLET (até 960px) */
+@media (max-width: 960px) {
+  /* Planos e depoimentos */
+  .planos,
+  .depoimentos {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 460px;
+    margin-inline: auto;
+  }
+
+  .plano_destaque,
+  .plano_destaque_visivel {
+    transform: none;
+  }
+
+  /* Sobre e localização */
+  .sobre_academia,
+  .localizacao {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .foto_estrutura img {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* TELAS MÉDIAS (601px a 768px) */
+@media (max-width: 768px) {
+  .menu {
+    gap: 12px;
+  }
+  .link_navegacao {
+    font-size: 12.8px;
+  }
+  .botao_agendamento {
+    padding: 8px 14px;
+    font-size: 12.8px;
+  }
+  .logo {
+    font-size: 23.2px;
+  }
+  .secao {
+    padding: 72px 0;
+  }
+}
+
+/* ===== IMAGEM MOBILE — TELA INICIAL ===== */
+.imagem_mobile {
+  display: none;
+}
+
+/* MOBILE (até 600px) */
+@media (max-width: 600px) {
+
+  .imagem_mobile {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.apresentacao_academia {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.conteudo_apresentacao {
+  position: relative;
+  z-index: 1;
+}
+
+  .conteiner {
+    width: min(1120px, 100% - 32px);
+  }
+
+  /* Menu hambúrguer */
+  .botao_menu {
+    display: flex;
+  }
+
+  /* Menu vira um painel que desce do topo */
+  .menu {
+    position: fixed;
+    inset: 72px 0 auto 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: calc(100vh - 72px);
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    background: rgba(11, 11, 13, 0.98);
+    padding: 8px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    border-bottom: 1px solid #222222;
+    transform: translateY(-120%);
+    visibility: hidden;
+    transition:
+      transform 0.3s,
+      visibility 0.3s;
+  }
+
+  .menu_aberto {
+    transform: translateY(0);
+    visibility: visible;
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Camada escura atrás do menu */
+  .cabecalho::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(5, 5, 7, 0.85);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .cabecalho_menu_aberto::after {
+    opacity: 1;
+  }
+
+  .link_navegacao {
+    width: 100%;
+    padding: 16px 0;
+    border-bottom: 1px solid #222222;
+    font-size: 16.8px;
+  }
+
+  /* Submenu Modalidades: abre dentro do menu, em 2 colunas */
+  .item_navegacao {
+    width: 100%;
+  }
+
+  .botao_modalidades {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+  }
+
+  .lista_modalidades {
+    position: static;
+    width: auto;
+    padding-top: 0;
+    opacity: 1;
+    visibility: hidden;
+    transform: none;
+    max-height: 0;
+    overflow: hidden;
+    transition:
+      max-height 0.3s,
+      visibility 0.3s;
+  }
+
+  .modalidades_abertas {
+    visibility: visible;
+    max-height: 480px;
+  }
+
+  .seta_modalidades_aberta {
+    transform: rotate(-135deg);
+  }
+
+  .grade_modalidades {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+    padding: 8px 0 12px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .link_modalidade {
+    padding: 12.8px 8px;
+    font-size: 15.2px;
+  }
+
+  .botao_menu_agendamento {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+  }
+
+  /* Cabeçalho */
+  .cabecalho {
+    background: rgba(11, 11, 13, 0.82);
+  }
+  .cabecalho_rolado {
+    backdrop-filter: none;
+  }
+  .logo {
+    font-size: 23.2px;
+  }
+
+  /* Topo */
+  .apresentacao_academia {
+    padding: 96px 0 48px;
+    background:
+      linear-gradient(180deg, rgba(11, 11, 13, 0.82), rgba(11, 11, 13, 0.94)),
+      url("https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=800&q=60")
+        65% center / cover no-repeat;
+  }
+
+  h1 {
+    font-size: clamp(32px, 9.5vw, 41.6px);
+  }
+  .descricao_academia {
+    font-size: 16px;
+    margin: 18px 0 26px;
+  }
+
+  .acoes_agendamento {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .acoes_agendamento .botao {
+    width: 100%;
+  }
+
+  .indicadores_academia {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 36px;
+  }
+
+  .indicadores_academia strong {
+    font-size: 24px;
+  }
+  .indicadores_academia span {
+    font-size: 12.48px;
+    display: block;
+  }
+
+  /* Seções */
+  .secao {
+    padding: 56px 0;
+  }
+  h2 {
+    font-size: clamp(25.6px, 7.5vw, 32px);
+  }
+  .cabecalho_secao {
+    margin-bottom: 34px;
+  }
+
+  /* Sobre, planos e depoimentos */
+  .sobre_academia {
+    gap: 28px;
+  }
+  .foto_estrutura img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .planos,
+  .depoimentos {
+    max-width: none;
+    gap: 18px;
+  }
+  .plano {
+    padding: 30px 22px;
+  }
+  .preco_plano {
+    font-size: 41.6px;
+    margin: 16px 0;
+  }
+  .plano .botao {
+    width: 100%;
+  }
+  .depoimento {
+    padding: 24px 20px;
+  }
+
+  /* Chamada, localização e rodapé */
+  .chamada {
+    padding: 52px 0;
+  }
+  .chamada .botao {
+    width: 100%;
+  }
+
+  .localizacao {
+    gap: 28px;
+  }
+  .mapa_academia iframe {
+    height: 280px;
+  }
+
+  .conteudo_rodape {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* WhatsApp */
+  .whatsapp_flutuante {
+    width: 54px;
+    height: 54px;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+  }
+}
+
+/* MOBILE PEQUENO (até 380px) */
+@media (max-width: 380px) {
+  .conteiner {
+    width: min(1120px, 100% - 28px);
+  }
+  h1 {
+    font-size: 30.4px;
+  }
+  h2 {
+    font-size: 24px;
+  }
+  .botao {
+    padding: 12px 20px;
+  }
+  .indicadores_academia strong {
+    font-size: 20.8px;
+  }
+  .indicadores_academia span {
+    font-size: 11.52px;
+  }
+  .preco_plano {
+    font-size: 38.4px;
+  }
+  .secao {
+    padding: 48px 0;
+  }
+  .mapa_academia iframe {
+    height: 240px;
+  }
+}
+
+/* CELULAR DEITADO (altura baixa) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .apresentacao_academia {
+    min-height: auto;
+    padding: 88px 0 40px;
+  }
+  .indicadores_academia {
+    margin-top: 24px;
+  }
+}
+
+/* ===== TELAS GRANDES: notebook e monitor ===== */
+
+/* Notebook grande (a partir de 1200px) */
+@media (min-width: 1200px) {
+  .conteudo_cabecalho {
+    height: 80px;
+  }
+  .logo {
+    font-size: 30.4px;
+  }
+  .menu {
+    gap: 36px;
+  }
+  .link_navegacao {
+    font-size: 16.8px;
+  }
+  .botao_agendamento {
+    padding: 9.6px 24px;
+    font-size: 16px;
+  }
+}
