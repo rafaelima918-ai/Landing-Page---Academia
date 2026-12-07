@@ -14,7 +14,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Roboto:wght@400;500;700&amp;display=swap"
     rel="stylesheet" />
-  <link href="style.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="depoimentos.css">
 </head>
 
 <body class="pagina_academia">
@@ -107,7 +108,7 @@
           Seu ritmo.
           <br />
           <span> Sua melhor versão. </span>
-          
+
         </h1>
         <p class="descricao_academia">
           Estrutura completa, professores que acompanham de perto e um
@@ -234,25 +235,48 @@
           <h2>Quem treina aqui, recomenda</h2>
         </div>
         <div class="depoimentos">
-          <figure class="depoimento animacao_entrada">
-            <div aria-label="5 estrelas" class="estrelas">★★★★★</div>
-            <blockquote> Perdi 12 kg em 5 meses. Os professores corrigem tudo e não me deixam desistir.</blockquote>
-            <figcaption> <strong> Camila R. </strong>· aluna há 1 ano</figcaption>
-          </figure>
-
-          <figure class="depoimento animacao_entrada">
-            <div aria-label="5 estrelas" class="estrelas">★★★★★</div>
-            <blockquote> Academia limpa, equipamento novo e nunca fica lotada de manhã. Valeu cada centavo.
-            </blockquote>
-            <figcaption> <strong> Lucas M. </strong>· aluno há 8 meses </figcaption>
-          </figure>
-
-          <figure class="depoimento animacao_entrada">
-            <div aria-label="5 estrelas" class="estrelas">★★★★★</div>
-            <blockquote> Nunca tinha treinado na vida. Me senti acolhida desde a aula experimental.</blockquote>
-            <figcaption> <strong> Fernanda S. </strong> · aluna há 4 meses</figcaption>
-          </figure>
         </div>
+        <button class="botao_ver_mais" id="botaoVerMais" type="button" hidden>
+          Ver mais <span aria-hidden="true">↓</span>
+        </button>
+
+        <!-- ===== DEIXE SUA OPINIÃO ===== -->
+        <form class="formulario_depoimento animacao_entrada" id="formDepoimento" novalidate>
+          <h3>Deixe sua opinião</h3>
+
+          <label class="rotulo_formulario" for="campoNome">Seu nome</label>
+          <input autocomplete="given-name" class="campo_formulario" id="campoNome" maxlength="30" name="nome"
+            placeholder="Ex: João P." required type="text" />
+
+          <fieldset class="nota_formulario">
+            <legend class="rotulo_formulario">Sua nota</legend>
+            <div class="opcoes_nota">
+              <input id="estrela5" name="nota" type="radio" value="5" />
+              <label for="estrela5" title="5 estrelas">★</label>
+
+              <input id="estrela4" name="nota" type="radio" value="4" />
+              <label for="estrela4" title="4 estrelas">★</label>
+
+              <input id="estrela3" name="nota" type="radio" value="3" />
+              <label for="estrela3" title="3 estrelas">★</label>
+
+              <input id="estrela2" name="nota" type="radio" value="2" />
+              <label for="estrela2" title="2 estrelas">★</label>
+
+              <input id="estrela1" name="nota" type="radio" value="1" />
+              <label for="estrela1" title="1 estrela">★</label>
+            </div>
+          </fieldset>
+
+          <label class="rotulo_formulario" for="campoOpiniao">Sua opinião</label>
+          <textarea class="campo_formulario" id="campoOpiniao" maxlength="160" name="opiniao"
+            placeholder="Conta como foi sua experiência na Titan Fit" required rows="2"></textarea>
+          <small class="contador_formulario" id="contadorOpiniao">0/160</small>
+
+          <p class="mensagem_formulario" id="mensagemFormulario" role="alert"></p>
+
+          <button class="botao" type="submit"> Enviar opinião </button>
+        </form>
       </div>
     </section>
 
@@ -322,6 +346,7 @@
 
   <!-- ===== SCRIPT ===== -->
   <script defer="" src="script.js"></script>
+  <script defer src="depoimentos.js"></script>
 </body>
 
 </html>

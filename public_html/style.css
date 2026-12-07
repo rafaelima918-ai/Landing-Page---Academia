@@ -102,7 +102,7 @@ h3 {
 .botao {
   display: inline-block;
   background: #c6ff00;
-  color: #000000;
+  color: #171340;
   font-weight: 700;
   padding: 14px 28px;
   border-radius: 50px;
@@ -134,9 +134,9 @@ h3 {
 
 /* Versão escura (usada na faixa verde da chamada final) */
 .botao_escuro {
-  background: #000000;
+  background: #171340;
   color: #c6ff00;
-  border-color: #000000;
+  border-color: #171340;
 }
 
 /* Ao passar o mouse (só em telas com mouse, para não "grudar" no celular) */
@@ -149,7 +149,7 @@ h3 {
 
   .botao_contorno:hover {
     background: #c6ff00;
-    color: #000000;
+    color: #171340;
     border-color: #c6ff00;
   }
 
@@ -168,7 +168,7 @@ h3 {
 .botao_contorno:active {
   background: #c6ff00;
   border-color: #c6ff00;
-  color: #000000;
+  color: #171340;
 }
 .botao_escuro:active {
   background: #0a0820;
@@ -425,7 +425,7 @@ h3 {
 
 /* Espaçamento vertical padrão entre seções */
 .secao {
-  padding: 90px 0;
+  padding: 56px 0;
 }
 
 /* Variação com fundo cinza escuro (seção de planos) */
@@ -437,7 +437,7 @@ h3 {
 .cabecalho_secao {
   text-align: center;
   max-width: 620px;
-  margin: 0 auto 50px;
+  margin: 0 auto 32px;
 }
 .cabecalho_secao p {
   color: #a9a7c9;
@@ -509,13 +509,27 @@ h3 {
   border: 1px solid #2a2560;
   border-radius: 14px;
   padding: 36px 28px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 /* Plano em destaque (Premium) */
 .plano_destaque {
-  border-color: #c6ff00;
   transform: scale(1.04);
-  box-shadow: 0 10px 40px rgba(198, 255, 0, 0.12);
+}
+
+@media (hover: hover) {
+  .plano:hover {
+    border-color: #c6ff00;
+  }
+}
+
+@media (hover: none) {
+  .plano.plano_ativo,
+  .plano:active {
+    border-color: #c6ff00;
+  }
 }
 
 /* Selo "Mais escolhido" no topo do card */
@@ -579,57 +593,20 @@ h3 {
   font-weight: 700;
 }
 
-/* ===== DEPOIMENTOS ===== */
-
-/* 3 cards lado a lado */
-.depoimentos {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.depoimento {
-  background: #171340;
-  border: 1px solid #2a2560;
-  border-radius: 14px;
-  padding: 30px;
-}
-
-/* Estrelinhas verdes */
-.estrelas {
-  color: #c6ff00;
-  letter-spacing: 3px;
-  margin-bottom: 14px;
-}
-
-.depoimento blockquote {
-  color: #dcdaf0;
-  margin-bottom: 20px;
-}
-
-/* Nome e tempo de aluno */
-.depoimento figcaption {
-  font-size: 14.4px;
-  color: #a9a7c9;
-}
-.depoimento figcaption strong {
-  color: #f2f2f2;
-}
-
 /* ===== CHAMADA FINAL ===== */
 
 /* Faixa verde com texto preto centralizado */
 .chamada {
   background: #c6ff00;
   color: #000000;
-  padding: 70px 0;
+  padding: 38px 0;
   text-align: center;
 }
 .chamada h2 {
   margin-bottom: 10px;
 }
 .chamada p {
-  margin-bottom: 28px;
+  margin-bottom: 18px;
   font-weight: 500;
 }
 
@@ -766,8 +743,7 @@ h3 {
 /* TABLET (até 960px) */
 @media (max-width: 960px) {
   /* Planos e depoimentos */
-  .planos,
-  .depoimentos {
+  .planos {
     grid-template-columns: minmax(0, 1fr);
     max-width: 460px;
     margin-inline: auto;
@@ -792,21 +768,170 @@ h3 {
 
 /* TELAS MÉDIAS (601px a 768px) */
 @media (max-width: 768px) {
-  .menu {
+  .secao {
+    padding: 32px 0;
+  }
+
+  /* Aproveita melhor tablets estreitos sem alongar excessivamente os cards. */
+  .planos {
+    max-width: 680px;
+  }
+  .plano {
+    padding: 32px 36px;
+  }
+}
+
+/* Amplia o menu apenas em tablets; o menu mobile permanece inalterado. */
+@media (min-width: 601px) and (max-width: 768px) {
+  /* Reduz a altura do topo, deixando o bloco do tamanho do conteúdo no tablet. */
+  .apresentacao_academia {
+    min-height: auto;
+    padding: 96px 0 48px;
+  }
+  .descricao_academia {
+    margin: 16px 0 22px;
+  }
+  .acoes_agendamento {
     gap: 12px;
   }
+  .indicadores_academia {
+    margin-top: 32px;
+  }
+
+  .menu {
+    gap: 16px;
+  }
   .link_navegacao {
-    font-size: 12.8px;
+    font-size: 14px;
   }
   .botao_agendamento {
-    padding: 8px 14px;
-    font-size: 12.8px;
+    padding: 9px 16px;
+    font-size: 14px;
   }
   .logo {
-    font-size: 23.2px;
+    font-size: 24.8px;
   }
+}
+
+/* TABLETS GRANDES (769px a 1100px) */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .cabecalho_secao > p:not(.etiqueta),
+  .historia_academia p,
+  .diferenciais li,
+  .descricao_academia,
+  .descricao_plano,
+  .plano li,
+  .lista_contatos span,
+  .rodape p,
+  .depoimento blockquote {
+    font-size: clamp(16px, 1.85vw, 19.2px);
+  }
+
+  h2 {
+    font-size: clamp(34px, 4.1vw, 43px);
+  }
+
+  h3 {
+    font-size: clamp(22.4px, 2.55vw, 26.4px);
+  }
+
+  .etiqueta,
+  .lista_contatos strong {
+    font-size: clamp(12.8px, 1.48vw, 15.2px);
+  }
+
+  .depoimento figcaption {
+    font-size: clamp(14.4px, 1.63vw, 16.8px);
+  }
+
+  .link_navegacao {
+    font-size: clamp(14px, 1.95vw, 20px);
+  }
+
+  .botao {
+    font-size: clamp(16.8px, 1.78vw, 18.4px);
+  }
+
+  /* Mantém os itens alinhados e legíveis sem comprimir o cabeçalho do tablet. */
+  .conteudo_cabecalho {
+    gap: 20px;
+  }
+
+  .logo {
+    flex-shrink: 0;
+    font-size: 24.8px;
+  }
+
+  .menu {
+    flex: 1;
+    justify-content: flex-end;
+    gap: clamp(16px, 2.1vw, 22px);
+    min-width: 0;
+  }
+
+  .menu .link_navegacao {
+    font-size: clamp(14px, 1.95vw, 20px);
+    white-space: nowrap;
+  }
+
+  .menu .botao_menu_agendamento {
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: clamp(14px, 1.86vw, 19.2px);
+    white-space: nowrap;
+  }
+
+  .indicadores_academia strong {
+    font-size: clamp(30.4px, 3.5vw, 36px);
+  }
+
+  .indicadores_academia span {
+    font-size: clamp(13.6px, 1.63vw, 16.8px);
+  }
+
+  .apresentacao_academia {
+    min-height: auto;
+    padding: clamp(96px, 10.1vw, 104px) 0 clamp(48px, 5.5vw, 56px);
+  }
+
   .secao {
-    padding: 72px 0;
+    padding: clamp(32px, 4.2vw, 48px) 0;
+  }
+
+  /* Os cards passam para duas colunas apenas quando há largura suficiente. */
+  .planos {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: clamp(18px, 2.3vw, 24px);
+    max-width: min(920px, calc(100vw - 88px));
+    margin-inline: auto;
+  }
+
+  .plano {
+    padding: clamp(32px, 4.2vw, 36px) clamp(28px, 3.5vw, 36px);
+  }
+
+  .preco_plano {
+    font-size: clamp(48px, 5.25vw, 54px);
+  }
+
+  .preco_plano small {
+    font-size: clamp(20.8px, 2.17vw, 22.4px);
+  }
+
+  .preco_plano span {
+    font-size: clamp(16px, 1.7vw, 17.6px);
+  }
+
+  .selo_plano {
+    font-size: clamp(12px, 1.32vw, 13.6px);
+  }
+}
+
+@media (min-width: 910px) and (max-width: 1100px) {
+  .plano:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 12px);
+    justify-self: center;
   }
 }
 
@@ -1008,13 +1133,13 @@ h3 {
 
   /* Seções */
   .secao {
-    padding: 56px 0;
+    padding: 40px 0;
   }
   h2 {
     font-size: clamp(25.6px, 7.5vw, 32px);
   }
   .cabecalho_secao {
-    margin-bottom: 34px;
+    margin-bottom: 24px;
   }
 
   /* Sobre, planos e depoimentos */
@@ -1025,8 +1150,7 @@ h3 {
     aspect-ratio: 4 / 3;
   }
 
-  .planos,
-  .depoimentos {
+  .planos {
     max-width: none;
     gap: 18px;
   }
@@ -1040,13 +1164,10 @@ h3 {
   .plano .botao {
     width: 100%;
   }
-  .depoimento {
-    padding: 24px 20px;
-  }
 
   /* Chamada, localização e rodapé */
   .chamada {
-    padding: 52px 0;
+    padding: 32px 0;
   }
   .chamada .botao {
     width: 100%;
@@ -1096,7 +1217,7 @@ h3 {
     font-size: 38.4px;
   }
   .secao {
-    padding: 48px 0;
+    padding: 32px 0;
   }
   .mapa_academia iframe {
     height: 240px;

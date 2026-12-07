@@ -90,10 +90,53 @@ function iniciarAcademia(pagina) {
   window.addEventListener(
     "resize",
     () => {
-      if (window.innerWidth > LARGURA_MOBILE) alternarMenu(false);
+      if (window.innerWidth > LARGURA_MOBILE) {
+        alternarMenu(false);
+        pagina.querySelectorAll(".plano").forEach((plano) => {
+          plano.classList.remove("plano_ativo");
+        });
+      }
     },
     opcoes,
   );
+
+  pagina.querySelectorAll(".plano").forEach((plano) => {
+    plano.addEventListener(
+      "mouseenter",
+      () => {
+        const usaMouse =
+          window.matchMedia("(hover: hover)").matches &&
+          window.innerWidth > LARGURA_MOBILE;
+        if (usaMouse) {
+          pagina.querySelectorAll(".plano").forEach((outroPlano) => {
+            outroPlano.classList.remove("plano_ativo");
+          });
+        }
+      },
+      opcoes,
+    );
+
+    plano.addEventListener(
+      "click",
+      (evento) => {
+        const usaMouse =
+          window.matchMedia("(hover: hover)").matches &&
+          window.innerWidth > LARGURA_MOBILE;
+        if (usaMouse) return;
+
+        const cliqueDentroDoBotao = evento.target.closest(".botao");
+        if (cliqueDentroDoBotao) return;
+
+        pagina.querySelectorAll(".plano").forEach((outroPlano) => {
+          if (outroPlano !== plano)
+            outroPlano.classList.remove("plano_ativo");
+        });
+        plano.classList.toggle("plano_ativo");
+      },
+      opcoes,
+    );
+  });
+
   function atualizarCabecalho() {
     cabecalho?.classList.toggle("cabecalho_rolado", window.scrollY > 40);
   }
@@ -137,3 +180,7 @@ function iniciarAcademia(pagina) {
 
 const pagina = document.querySelector(".pagina_academia");
 if (pagina) iniciarAcademia(pagina);
+
+
+
+
