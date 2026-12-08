@@ -374,29 +374,34 @@ textarea.campo_formulario {
   }
 }
 
-/* Esconde o botão padrão do navegador, mantendo o acesso pelo teclado */
+/* Tira o "Escolher arquivo" do navegador */
 #foto {
   position: absolute;
   opacity: 0;
   width: 1px;
   height: 1px;
+  pointer-events: none;
 }
 
-/* Botão da foto: versão com contorno */
-.botao.foto {
+/* Botão da foto: menor que o "Enviar opinião" */
+.formulario_depoimento .botao.foto {
   display: block;
-  width: 100%;
+  width: fit-content;
+  min-height: 38px;
+  margin: 0 auto;
+  padding: 7px 20px;
+  font-size: 14px;
   background: transparent;
   color: #c6ff00;
 }
 
-.botao.foto:active {
+.formulario_depoimento .botao.foto:active {
   background: #c6ff00;
   color: #171340;
 }
 
 @media (hover: hover) {
-  .botao.foto:hover {
+  .formulario_depoimento .botao.foto:hover {
     background: #c6ff00;
     color: #171340;
   }
@@ -411,6 +416,7 @@ textarea.campo_formulario {
   display: block;
   margin: 8px 0 14px;
   text-align: center;
+  font-size: 13px;
   color: #a9a7c9;
   overflow-wrap: anywhere;
 }
