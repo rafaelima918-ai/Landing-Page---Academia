@@ -32,6 +32,18 @@ function iniciarAcademia(pagina) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   });
+
+  // ==== Barra de progresso do scroll === 
+  const bar = document.querySelector('.progress');
+  const updateProgress = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
+  };
+  addEventListener('scroll', updateProgress, { passive: true })
+  updateProgress();
+
+    
   function alternarSubmenu(abrir) {
     listaModalidades?.classList.toggle("modalidades_abertas", abrir);
     setaModalidades?.classList.toggle("seta_modalidades_aberta", abrir);
