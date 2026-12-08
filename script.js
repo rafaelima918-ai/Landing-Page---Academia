@@ -3,6 +3,16 @@ const LARGURA_MOBILE = 600;
 function montarLinkWhatsApp(mensagem) {
   return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
 }
+
+function lerFoto(arquivo) {
+  return new Promise((resolve) => {
+    if (!arquivo) return resolve(null);
+    const leitor = new FileReader();
+    leitor.onload = () => resolve(leitor.result);
+    leitor.readAsDataURL(arquivo);
+  });
+}
+
 function iniciarAcademia(pagina) {
   const botaoMenu = pagina.querySelector("#botaoMenu");
   const menu = pagina.querySelector("#menu");
