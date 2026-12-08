@@ -5,46 +5,39 @@ function montarLinkWhatsApp(mensagem) {
 }
 
 function lerFoto(arquivo) {
-  return new Promise((resolve) => {
-    if (!arquivo) return resolve(null);
-    const url = URL.createObjectURL(arquivo);
-    const img = new Image();
-    img.onload = () => {
-      // Reduz a foto para caber no localStorage
-      const escala = Math.min(1, 600 / Math.max(img.width, img.height));
-      const canvas = document.createElement("canvas");
-      canvas.width = img.width * escala;
-      canvas.height = img.height * escala;
-      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-      URL.revokeObjectURL(url);
-      resolve(canvas.toDataURL("image/jpeg", 0.7));
-    };
-    img.onerror = () => resolve(null);
-    img.src = url;
-  });
-}
-
-
-// Lê a foto original sem redimensionar ou recomprimir.
-function lerFoto(arquivo) {
   return new Promise((resolve, reject) => {
     if (!arquivo) {
       resolve(null);
       return;
     }
 
-    const leitor = new FileReader();
-    leitor.onload = () => {
-      if (typeof leitor.result === "string") {
-        resolve(leitor.result);
-      } else {
-        reject(new Error("Não foi possível ler a imagem selecionada."));
+    const url = URL.createObjectURL(arquivo);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+
+      try {
+        const escala = Math.min(
+          1,
+          600 / Math.max(img.naturalWidth, img.naturalHeight),
+        );
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.naturalWidth * escala));
+        canvas.height = Math.max(1, Math.round(img.naturalHeight * escala));
+        const contexto = canvas.getContext("2d");
+        if (!contexto) throw new Error("Não foi possível processar a imagem.");
+
+        contexto.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.7));
+      } catch (erro) {
+        reject(erro);
       }
     };
-    leitor.onerror = () => {
-      reject(leitor.error || new Error("Não foi possível ler a imagem selecionada."));
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Não foi possível carregar a imagem selecionada."));
     };
-    leitor.readAsDataURL(arquivo);
+    img.src = url;
   });
 }
 
@@ -78,29 +71,16 @@ function iniciarAcademia(pagina) {
     link.rel = "noopener noreferrer";
   });
 
-  // ==== Barra de progresso do scroll === 
-  const bar = document.querySelector('.progress');
+  // ==== Barra de progresso do scroll ===
+  const bar = document.querySelector(".progress");
   const updateProgress = () => {
     const h = document.documentElement;
     const max = h.scrollHeight - h.clientHeight;
     bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
   };
-  addEventListener('scroll', updateProgress, { passive: true })
+  addEventListener("scroll", updateProgress, { passive: true });
   updateProgress();
 
-    
-
-  // ==== Barra de progresso do scroll === 
-  const bar = document.querySelector('.progress');
-  const updateProgress = () => {
-    const h = document.documentElement;
-    const max = h.scrollHeight - h.clientHeight;
-    bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
-  };
-  addEventListener('scroll', updateProgress, { passive: true })
-  updateProgress();
-
-    
   function alternarSubmenu(abrir) {
     listaModalidades?.classList.toggle("modalidades_abertas", abrir);
     setaModalidades?.classList.toggle("seta_modalidades_aberta", abrir);
@@ -253,24 +233,13 @@ if (pagina) iniciarAcademia(pagina);
 const campoFoto = document.querySelector("#foto");
 const nomeFoto = document.querySelector("#nomeFoto");
 
-campoFoto.addEventListener("change", () => {
-  nomeFoto.textContent = campoFoto.files[0]?.name || "Nenhum arquivo escolhido";
-});
+if (campoFoto && nomeFoto) {
+  campoFoto.addEventListener("change", () => {
+    nomeFoto.textContent =
+      campoFoto.files[0]?.name || "Nenhum arquivo escolhido";
+  });
 
-// Volta o texto ao normal depois de enviar a opinião
-campoFoto.form.addEventListener("reset", () => {
-  nomeFoto.textContent = "Nenhum arquivo escolhido";
-});
-const campoFoto = document.querySelector("#foto");
-const nomeFoto = document.querySelector("#nomeFoto");
-
-campoFoto.addEventListener("change", () => {
-  nomeFoto.textContent = campoFoto.files[0]?.name || "Nenhum arquivo escolhido";
-});
-
-// Volta o texto ao normal depois de enviar a opinião
-campoFoto.form.addEventListener("reset", () => {
-  nomeFoto.textContent = "Nenhum arquivo escolhido";
-});
-
-
+  campoFoto.form?.addEventListener("reset", () => {
+    nomeFoto.textContent = "Nenhum arquivo escolhido";
+  });
+}

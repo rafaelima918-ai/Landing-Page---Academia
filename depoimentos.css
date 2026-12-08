@@ -527,7 +527,11 @@ textarea.campo_formulario {
   opacity: 0;
   width: 1px;
   height: 1px;
-  pointer-events: none;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Botão da foto: menor que o "Enviar opinião" */
@@ -540,6 +544,8 @@ textarea.campo_formulario {
   font-size: 14px;
   background: transparent;
   color: #c6ff00;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
 .formulario_depoimento .botao.foto:active {

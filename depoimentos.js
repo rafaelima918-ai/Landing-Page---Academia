@@ -341,7 +341,6 @@ function iniciarDepoimentos(pagina) {
 
   // Intercepta o envio do formulário para processar o cadastro ou remoção sem recarregar a página.
   formulario.addEventListener("submit", async (evento) => {
-  formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
     const nome = campoNome.value.trim();
