@@ -8,7 +8,7 @@
     content="Academia Titan Fit: musculação, funcional, aulas coletivas e personal. Agende sua aula experimental grátis pelo WhatsApp."
     name="description" />
   <meta content="#0a0820" name="theme-color" />
-  <title>Titan Fit Academia | Treine do seu jeito</title>
+  <title>Titan Fit Academia | Treine jeito certo</title>
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
   <link
@@ -19,6 +19,7 @@
 </head>
 
 <body class="pagina_academia">
+  <div class="progress" aria-hidden="true"></div>
 
 
   <!-- ===== CABEÇALHO: logo e menu ===== -->
@@ -151,10 +152,10 @@
 
         <div class="historia_academia animacao_entrada">
           <h2>Mais que uma academia, uma comunidade</h2>
-          <p> Há 8 anos ajudamos pessoas a saírem do sedentarismo, ganharem
-            massa, perderem peso e, principalmente, criarem o hábito de
-            treinar.</p>
-          <p> Aqui você tem avaliação física, treino montado para o seu objetivo e acompanhamento de verdade, sem ser só
+          <p> Na Titan Fit, seu treino tem direção e propósito. Cada exercício é pensado para aproximar você dos seus
+            objetivos, com orientação profissional, planejamento e uma estrutura preparada para acompanhar sua evolução.
+            Aqui, cada conquista começa com um treino bem feito.</p>
+          <p> Aqui você tem avaliação física, treino montado para o seu propósito e acompanhamento de verdade, sem ser só
             mais um número na catraca.</p>
 
           <ul class="diferenciais">
@@ -173,7 +174,7 @@
       <div class="conteiner">
         <div class="cabecalho_secao animacao_entrada">
           <p class="etiqueta">Planos e serviços</p>
-          <h2>Escolha o plano que cabe no seu objetivo</h2>
+          <h2>Escolha o plano que cabe no seu bolso</h2>
           <p>Sem taxa de matrícula e sem fidelidade nos planos mensais.</p>
         </div>
         <div class="planos">
@@ -189,7 +190,7 @@
               <li>Horário: 6h às 23h</li>
             </ul>
             <a class="botao botao_contorno contato_whatsapp"
-              data-mensagem="Olá! Tenho interesse no plano Básico (R$ 89/mês)." href="#"> Quero este </a>
+              data-mensagem="Olá! Tenho interesse no plano Básico (R$ 89/mês)." href="#"> Quero me matricular </a>
           </article>
 
           <article class="plano plano_destaque animacao_entrada">
@@ -204,7 +205,7 @@
               <li>Traga um amigo 1x por mês</li>
             </ul>
             <a class="botao botao_contorno contato_whatsapp"
-              data-mensagem="Olá! Tenho interesse no plano Premium (R$ 129/mês)." href="#"> Quero este</a>
+              data-mensagem="Olá! Tenho interesse no plano Premium (R$ 129/mês)." href="#"> Quero me matricular</a>
           </article>
 
           <article class="plano animacao_entrada">
@@ -220,7 +221,7 @@
               <li>Reavaliação a cada 30 dias</li>
             </ul>
             <a class="botao botao_contorno contato_whatsapp"
-              data-mensagem="Olá! Tenho interesse no plano Personal (R$ 299/mês)." href="#"> Quero este </a>
+              data-mensagem="Olá! Tenho interesse no plano Personal (R$ 299/mês)." href="#"> Quero me matricular </a>
           </article>
         </div>
       </div>
@@ -244,12 +245,12 @@
         <form class="formulario_depoimento animacao_entrada" id="formDepoimento" novalidate>
           <h3>Deixe sua opinião</h3>
 
-          <label class="rotulo_formulario" for="campoNome">Seu nome</label>
+          <label class="rotulo_formulario" for="campoNome">Seu nome:</label>
           <input autocomplete="given-name" class="campo_formulario" id="campoNome" maxlength="30" name="nome"
             placeholder="Ex: João P." required type="text" />
 
           <fieldset class="nota_formulario">
-            <legend class="rotulo_formulario">Sua nota</legend>
+            <legend class="rotulo_formulario">Sua nota:</legend>
             <div class="opcoes_nota">
               <input id="estrela5" name="nota" type="radio" value="5" />
               <label for="estrela5" title="5 estrelas">★</label>
@@ -268,10 +269,14 @@
             </div>
           </fieldset>
 
-          <label class="rotulo_formulario" for="campoOpiniao">Sua opinião</label>
+          <label class="rotulo_formulario" for="campoOpiniao">Sua opinião:</label>
           <textarea class="campo_formulario" id="campoOpiniao" maxlength="160" name="opiniao"
             placeholder="Conta como foi sua experiência na Titan Fit" required rows="2"></textarea>
           <small class="contador_formulario" id="contadorOpiniao">0/160</small>
+
+          <input type="file" id="foto" accept="image/*">
+          <label for="foto" class="botao foto">Adicionar foto (opcional)</label>
+          <small id="nomeFoto" class="nome_foto">Nenhum arquivo escolhido</small>
 
           <p class="mensagem_formulario" id="mensagemFormulario" role="alert"></p>
 
@@ -296,7 +301,6 @@
     <section class="secao" id="localizacao">
       <div class="conteiner localizacao">
         <div class="informacoes_localizacao animacao_entrada">
-          <p class="etiqueta">Onde estamos</p>
           <h2>Venha nos visitar</h2>
           <ul class="lista_contatos">
             <li>
@@ -305,7 +309,7 @@
             </li>
             <li>
               <strong> Horário </strong>
-              <span> Seg a Sex: 6h às 23h <br /> Sáb e Dom: 8h às 14h </span>
+              <span> Seg a Sex: 7h às 23h <br /> Sáb e Dom: 8h às 14h </span>
             </li>
             <li>
               <strong> WhatsApp </strong>

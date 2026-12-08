@@ -19,6 +19,20 @@
   text-size-adjust: 100%;
 }
 
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: #C6FF00;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 110;
+  box-shadow: 0 0 12px #C6FF00;
+}
+
+
 /* Estilo geral da página */
 .pagina_academia {
   font-family: "Roboto", sans-serif;
@@ -610,6 +624,12 @@ h3 {
   font-weight: 500;
 }
 
+@media (max-width: 1100px) {
+  .chamada {
+    display: none;
+  }
+}
+
 /* ===== LOCALIZAÇÃO: endereço e mapa ===== */
 
 /* Duas colunas */
@@ -618,6 +638,10 @@ h3 {
   grid-template-columns: 1fr 1.3fr;
   gap: 48px;
   align-items: center;
+}
+
+.informacoes_localizacao h2 {
+  text-align: center;
 }
 
 /* Lista de endereço, horário e telefone */
@@ -1256,3 +1280,13 @@ h3 {
     font-size: 16px;
   }
 }
+  
+.foto-feedback {
+  display: block;
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+  

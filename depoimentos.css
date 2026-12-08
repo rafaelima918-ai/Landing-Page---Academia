@@ -12,7 +12,57 @@
   background: #171340;
   border: 1px solid #2a2560;
   border-radius: 14px;
-  padding: 30px;
+  padding: 24px;
+}
+
+.depoimento > :last-child {
+  margin-bottom: 0;
+}
+
+/* Mantém o nome à esquerda e as estrelas à direita no topo do cartão. */
+.depoimento_cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.depoimento_conteudo_com_foto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.depoimento .depoimento_conteudo blockquote {
+  margin-bottom: 0;
+}
+
+.depoimento_foto_botao {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.depoimento_foto_botao:focus-visible {
+  outline: 2px solid #c6ff00;
+  outline-offset: 3px;
+}
+
+.depoimento_foto_botao .foto-feedback {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  border-radius: inherit;
+  object-fit: cover;
 }
 
 /* Exibe a opinião enviada pelo aluno dentro do cartão. */
@@ -23,6 +73,8 @@
 
 /* Exibe o nome e a identificação do autor do depoimento. */
 .depoimento figcaption {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 14.4px;
   color: #a9a7c9;
 }
@@ -37,12 +89,107 @@
 .estrelas {
   color: #c6ff00;
   letter-spacing: 3px;
-  margin-bottom: 14px;
+  flex-shrink: 0;
+  margin-bottom: 0;
+  white-space: nowrap;
 }
 
 /* Representa visualmente as estrelas não preenchidas da nota. */
 .estrelas_apagadas {
   color: #3a3470;
+}
+
+/* Amplia as fotos em uma janela modal. */
+.visualizador_foto {
+  position: fixed;
+  inset: 0;
+  width: fit-content;
+  max-width: 90vw;
+  max-height: 90vh;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 20px;
+  overflow: auto;
+  border: 1px solid #2a2560;
+  border-radius: 14px;
+  background: #171340;
+  color: #f2f2f2;
+}
+
+.visualizador_foto_cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.visualizador_foto_logo {
+  color: #f2f2f2;
+  font-size: 20px;
+}
+
+.visualizador_foto_acoes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.visualizador_foto_baixar {
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 18px;
+  background: #c6ff00;
+  color: #171340;
+  font-family: inherit;
+  font-size: 13.6px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.visualizador_foto::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.visualizador_foto img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(90vh - 100px);
+  max-height: calc(90dvh - 100px);
+  margin-inline: auto;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.visualizador_foto_fechar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #0a0820;
+  color: #f2f2f2;
+  font: inherit;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.visualizador_foto_fechar:focus-visible {
+  outline: 2px solid #c6ff00;
+  outline-offset: 3px;
+}
+
+.visualizador_foto_mensagem {
+  margin-top: 12px;
+  color: #c6ff00;
+  font-size: 13.6px;
+  text-align: center;
 }
 
 /* ===== BOTÃO VER MAIS ===== */
@@ -262,7 +409,7 @@ textarea.campo_formulario {
   }
 
   .depoimento {
-    padding: 30px 36px;
+    padding: 24px 28px;
   }
 }
 
@@ -276,7 +423,7 @@ textarea.campo_formulario {
   }
 
   .depoimento {
-    padding: clamp(24px, 2.9vw, 30px) clamp(24px, 2.7vw, 28px);
+    padding: clamp(20px, 2.4vw, 24px);
   }
 
   .estrelas {
@@ -335,7 +482,7 @@ textarea.campo_formulario {
   }
 
   .depoimento {
-    padding: 24px 20px;
+    padding: 20px 16px;
   }
 
   .formulario_depoimento {
@@ -372,4 +519,51 @@ textarea.campo_formulario {
   .mensagem_formulario {
     margin-bottom: 2px;
   }
+}
+
+/* Tira o "Escolher arquivo" do navegador */
+#foto {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* Botão da foto: menor que o "Enviar opinião" */
+.formulario_depoimento .botao.foto {
+  display: block;
+  width: fit-content;
+  min-height: 38px;
+  margin: 0 auto;
+  padding: 7px 20px;
+  font-size: 14px;
+  background: transparent;
+  color: #c6ff00;
+}
+
+.formulario_depoimento .botao.foto:active {
+  background: #c6ff00;
+  color: #171340;
+}
+
+@media (hover: hover) {
+  .formulario_depoimento .botao.foto:hover {
+    background: #c6ff00;
+    color: #171340;
+  }
+}
+
+#foto:focus-visible + .botao.foto {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.nome_foto {
+  display: block;
+  margin: 8px 0 14px;
+  text-align: center;
+  font-size: 13px;
+  color: #a9a7c9;
+  overflow-wrap: anywhere;
 }
