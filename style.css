@@ -1280,21 +1280,3 @@ h3 {
   margin: 10px 0;
 }
   
-.botao.foto {
-  display: inline-block;
-  background: #c6ff00;
-  color: #171340;
-  font-weight: 400;
-  padding: 11px 21px;
-  border-radius: 50px;
-  border: 2px solid #c6ff00;
-  text-align: center;
-  cursor: pointer;
-  transition:
-    transform 0.2s,
-    background 0.2s,
-    color 0.2s;
-  min-height: 48px;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
