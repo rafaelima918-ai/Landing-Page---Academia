@@ -1269,8 +1269,9 @@ h3 {
     padding: 9.6px 24px;
     font-size: 16px;
   }
-
-  .foto-feedback {
+}
+  
+.foto-feedback {
   display: block;
   width: 100%;
   max-height: 180px;
@@ -1279,4 +1280,3 @@ h3 {
   margin: 10px 0;
 }
   
-}
