@@ -4,6 +4,27 @@ function montarLinkWhatsApp(mensagem) {
   return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
 }
 
+function lerFoto(arquivo) {
+  return new Promise((resolve) => {
+    if (!arquivo) return resolve(null);
+    const url = URL.createObjectURL(arquivo);
+    const img = new Image();
+    img.onload = () => {
+      // Reduz a foto para caber no localStorage
+      const escala = Math.min(1, 600 / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width * escala;
+      canvas.height = img.height * escala;
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL("image/jpeg", 0.7));
+    };
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+}
+
+
 // Lê a foto original sem redimensionar ou recomprimir.
 function lerFoto(arquivo) {
   return new Promise((resolve, reject) => {
@@ -56,6 +77,18 @@ function iniciarAcademia(pagina) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   });
+
+  // ==== Barra de progresso do scroll === 
+  const bar = document.querySelector('.progress');
+  const updateProgress = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
+  };
+  addEventListener('scroll', updateProgress, { passive: true })
+  updateProgress();
+
+    
 
   // ==== Barra de progresso do scroll === 
   const bar = document.querySelector('.progress');
@@ -217,6 +250,17 @@ function iniciarAcademia(pagina) {
 const pagina = document.querySelector(".pagina_academia");
 if (pagina) iniciarAcademia(pagina);
 
+const campoFoto = document.querySelector("#foto");
+const nomeFoto = document.querySelector("#nomeFoto");
+
+campoFoto.addEventListener("change", () => {
+  nomeFoto.textContent = campoFoto.files[0]?.name || "Nenhum arquivo escolhido";
+});
+
+// Volta o texto ao normal depois de enviar a opinião
+campoFoto.form.addEventListener("reset", () => {
+  nomeFoto.textContent = "Nenhum arquivo escolhido";
+});
 const campoFoto = document.querySelector("#foto");
 const nomeFoto = document.querySelector("#nomeFoto");
 
