@@ -214,6 +214,16 @@ function iniciarAcademia(pagina) {
 const pagina = document.querySelector(".pagina_academia");
 if (pagina) iniciarAcademia(pagina);
 
+const campoFoto = document.querySelector("#foto");
+const nomeFoto = document.querySelector("#nomeFoto");
 
+campoFoto.addEventListener("change", () => {
+  nomeFoto.textContent = campoFoto.files[0]?.name || "Nenhum arquivo escolhido";
+});
+
+// Volta o texto ao normal depois de enviar a opinião
+campoFoto.form.addEventListener("reset", () => {
+  nomeFoto.textContent = "Nenhum arquivo escolhido";
+});
 
 
