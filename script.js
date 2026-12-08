@@ -7,9 +7,20 @@ function montarLinkWhatsApp(mensagem) {
 function lerFoto(arquivo) {
   return new Promise((resolve) => {
     if (!arquivo) return resolve(null);
-    const leitor = new FileReader();
-    leitor.onload = () => resolve(leitor.result);
-    leitor.readAsDataURL(arquivo);
+    const url = URL.createObjectURL(arquivo);
+    const img = new Image();
+    img.onload = () => {
+      // Reduz a foto para caber no localStorage
+      const escala = Math.min(1, 600 / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width * escala;
+      canvas.height = img.height * escala;
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL("image/jpeg", 0.7));
+    };
+    img.onerror = () => resolve(null);
+    img.src = url;
   });
 }
 
