@@ -77,6 +77,14 @@ function criarDepoimento(dados, animar) {
 
   // Organiza estrelas, opinião e nome dentro do cartão.
   card.append(estrelas, texto, legenda);
+
+  if (dados.foto) {
+    const foto = document.createElement("img");
+    foto.className = "foto-feedback";
+    foto.src = dados.foto;
+    foto.alt = `Foto enviada por ${dados.nome}`;
+    card.insertBefore(foto, legenda);
+  }
   return card;
 }
 
@@ -144,7 +152,7 @@ function iniciarDepoimentos(pagina) {
   ajustarAlturaOpiniao();
 
   // Intercepta o envio do formulário para processar o cadastro ou remoção sem recarregar a página.
-  formulario.addEventListener("submit", (evento) => {
+  formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
     const nome = campoNome.value.trim();
@@ -220,7 +228,8 @@ function iniciarDepoimentos(pagina) {
     mensagem.textContent = "";
 
     // Monta o novo objeto de depoimento e grava o cadastro no localStorage.
-    const novo = { nome, nota: Number(notaMarcada.value), opiniao };
+    const foto = await lerFoto(formulario.querySelector("#foto").files[0]);
+    const novo = { nome, nota: Number(notaMarcada.value), opiniao, foto };
     const salvos = lerDepoimentos();
     salvos.push(novo);
     salvarDepoimentos(salvos);
