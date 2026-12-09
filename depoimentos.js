@@ -382,7 +382,7 @@ function iniciarDepoimentos(pagina) {
     visualizadorFoto.showModal();
   });
 
-  // Limita a lista a três cards inicialmente e quatro após "Ver mais".
+  // Mantém três cards inicialmente; "Ver mais" revela todos os salvos.
   let limiteExibido = 3;
 
   // Atualiza a lista exibida. slice().reverse() mostra primeiro os depoimentos mais novos.
@@ -394,17 +394,18 @@ function iniciarDepoimentos(pagina) {
       ...paginaAtual.map((dados) => criarDepoimento(dados, false)),
     );
 
-    botaoVerMais.hidden = limiteExibido >= 4 || depoimentos.length <= 3;
+    botaoVerMais.hidden =
+      limiteExibido >= depoimentos.length || depoimentos.length <= 3;
     botaoVoltar.hidden = limiteExibido <= 3;
   };
 
   // Carrega imediatamente os primeiros três depoimentos ao abrir a página.
   atualizarPagina();
 
-  // Ao clicar em "Ver mais", mostra o quarto card, sem ultrapassar quatro.
+  // Ao clicar em "Ver mais", mostra todos os feedbacks salvos.
   botaoVerMais.addEventListener("click", () => {
     const depoimentos = lerDepoimentos();
-    limiteExibido = Math.min(depoimentos.length, 4);
+    limiteExibido = depoimentos.length;
     atualizarPagina();
   });
 
