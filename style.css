@@ -1462,10 +1462,6 @@ h3 {
     font-size: 12px;
   }
 
-  body.pagina_academia .nome_foto {
-    font-size: 12px;
-  }
-
   body.pagina_academia .opcoes_nota label {
     font-size: 28px;
   }
@@ -1477,12 +1473,6 @@ h3 {
   body.pagina_academia .formulario_depoimento .botao {
     min-height: 50px;
     padding: 15px 30px;
-    font-size: 16px;
-  }
-
-  body.pagina_academia .formulario_depoimento .botao.foto {
-    min-height: 40px;
-    padding: 9px 22px;
     font-size: 16px;
   }
 
@@ -1935,17 +1925,6 @@ h3 {
     font-size: 26px;
   }
 
-  .pagina_academia .formulario_depoimento .botao.foto {
-    min-height: 54px;
-    padding: 10px 28px;
-    font-size: 24px;
-  }
-
-  .pagina_academia .nome_foto {
-    margin: 11px 0 20px;
-    font-size: 22px;
-  }
-
   .chamada {
     padding: 45px 0;
   }
@@ -2046,14 +2025,6 @@ h3 {
     margin-bottom: 2px;
   }
 
-  .pagina_academia .formulario_depoimento .botao.foto {
-    min-height: 38px;
-    padding: 7px 20px;
-  }
-
-  .pagina_academia .nome_foto {
-    margin: 8px 0 14px;
-  }
 }
 
 /* Abaixo de 1032x1376: botão enviar com 10% menos largura */

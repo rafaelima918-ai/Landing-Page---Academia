@@ -536,33 +536,21 @@ textarea.campo_formulario {
 }
 
 /* Botão da foto: menor que o "Enviar opinião" */
-.formulario_depoimento .botao.foto {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
-  min-height: 38px;
-  margin: 0 auto;
-  padding: 7px 20px;
-  font-size: 16px;
-  background: transparent;
-  color: #c6ff00;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-body.pagina_academia .formulario_depoimento .botao.foto {
+body.pagina_academia .formulario_depoimento label.botao.foto {
   position: static;
+  display: grid;
+  place-items: center;
   width: 48px;
   height: 48px;
   min-height: 48px;
   margin: 0;
   padding: 0;
-  display: grid;
-  place-items: center;
-  background: transparent;
   border: 0;
+  background: transparent;
   color: #c6ff00;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-sizing: border-box;
 }
 
 .linha_campo_opiniao {
@@ -586,15 +574,9 @@ body.pagina_academia .formulario_depoimento .botao.foto {
   max-width: 70%;
 }
 
-body.pagina_academia .formulario_depoimento .botao.foto svg {
+body.pagina_academia .formulario_depoimento label.botao.foto svg {
   width: 24px;
   height: 24px;
-}
-
-body.pagina_academia .formulario_depoimento .botao.foto:hover,
-body.pagina_academia .formulario_depoimento .botao.foto:active {
-  background: transparent;
-  color: #c6ff00;
 }
 
 .formulario_depoimento .botao.foto:active {
@@ -614,20 +596,15 @@ body.pagina_academia .formulario_depoimento .botao.foto:active {
   outline-offset: 3px;
 }
 
-.nome_foto {
-  display: block;
-  margin: 8px 0 14px;
-  text-align: center;
-  font-size: 12px;
-  color: #a9a7c9;
-  overflow-wrap: anywhere;
-}
-
 .acoes_foto .nome_foto {
+  display: block;
   flex: 1;
   min-width: 0;
   margin: 0;
+  font-size: 16px;
+  color: #a9a7c9;
   overflow: hidden;
+  overflow-wrap: anywhere;
   text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;

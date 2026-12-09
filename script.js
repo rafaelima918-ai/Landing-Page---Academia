@@ -4,43 +4,6 @@ function montarLinkWhatsApp(mensagem) {
   return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
 }
 
-function lerFoto(arquivo) {
-  return new Promise((resolve, reject) => {
-    if (!arquivo) {
-      resolve(null);
-      return;
-    }
-
-    const url = URL.createObjectURL(arquivo);
-    const img = new Image();
-    img.onload = () => {
-      URL.revokeObjectURL(url);
-
-      try {
-        const escala = Math.min(
-          1,
-          600 / Math.max(img.naturalWidth, img.naturalHeight),
-        );
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.round(img.naturalWidth * escala));
-        canvas.height = Math.max(1, Math.round(img.naturalHeight * escala));
-        const contexto = canvas.getContext("2d");
-        if (!contexto) throw new Error("Não foi possível processar a imagem.");
-
-        contexto.drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL("image/jpeg", 0.7));
-      } catch (erro) {
-        reject(erro);
-      }
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      reject(new Error("Não foi possível carregar a imagem selecionada."));
-    };
-    img.src = url;
-  });
-}
-
 function iniciarAcademia(pagina) {
   const botaoMenu = pagina.querySelector("#botaoMenu");
   const menu = pagina.querySelector("#menu");
@@ -229,17 +192,3 @@ function iniciarAcademia(pagina) {
 
 const pagina = document.querySelector(".pagina_academia");
 if (pagina) iniciarAcademia(pagina);
-
-const campoFoto = document.querySelector("#foto");
-const nomeFoto = document.querySelector("#nomeFoto");
-
-if (campoFoto && nomeFoto) {
-  campoFoto.addEventListener("change", () => {
-    nomeFoto.textContent =
-      campoFoto.files[0]?.name || "Nenhum arquivo escolhido";
-  });
-
-  campoFoto.form?.addEventListener("reset", () => {
-    nomeFoto.textContent = "Nenhum arquivo escolhido";
-  });
-}

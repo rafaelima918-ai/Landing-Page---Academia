@@ -3,6 +3,76 @@
 // Chave usada no localStorage para identificar todos os depoimentos deste projeto.
 const CHAVE_DEPOIMENTOS = "titanfit_depoimentos";
 
+function processarImagem(img) {
+  const escala = Math.min(
+    1,
+    600 / Math.max(img.naturalWidth, img.naturalHeight),
+  );
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(img.naturalWidth * escala));
+  canvas.height = Math.max(1, Math.round(img.naturalHeight * escala));
+  const contexto = canvas.getContext("2d");
+  if (!contexto) throw new Error("Não foi possível processar a imagem.");
+
+  contexto.drawImage(img, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/jpeg", 0.7);
+}
+
+function lerFoto(arquivo) {
+  return new Promise((resolve, reject) => {
+    if (!arquivo) {
+      resolve(null);
+      return;
+    }
+
+    let url;
+    try {
+      url = URL.createObjectURL(arquivo);
+    } catch (erro) {
+      lerFotoComFileReader(arquivo).then(resolve, reject);
+      return;
+    }
+
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+
+      try {
+        resolve(processarImagem(img));
+      } catch (erro) {
+        reject(erro);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      lerFotoComFileReader(arquivo).then(resolve, reject);
+    };
+    img.src = url;
+  });
+}
+
+function lerFotoComFileReader(arquivo) {
+  return new Promise((resolve, reject) => {
+    const leitor = new FileReader();
+    leitor.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          resolve(processarImagem(img));
+        } catch (erro) {
+          reject(erro);
+        }
+      };
+      img.onerror = () =>
+        reject(new Error("Não foi possível carregar a imagem selecionada."));
+      img.src = String(leitor.result);
+    };
+    leitor.onerror = () =>
+      reject(new Error("Não foi possível ler a imagem selecionada."));
+    leitor.readAsDataURL(arquivo);
+  });
+}
+
 // Remove espaços, coloca o texto em minúsculas e tira acentos para comparações consistentes.
 function normalizarTexto(texto) {
   return texto
@@ -116,6 +186,8 @@ function iniciarDepoimentos(pagina) {
   const campoOpiniao = pagina.querySelector("#campoOpiniao");
   const contador = pagina.querySelector("#contadorOpiniao");
   const mensagem = pagina.querySelector("#mensagemFormulario");
+  const campoFoto = pagina.querySelector("#foto");
+  const nomeFoto = pagina.querySelector("#nomeFoto");
   if (
     !lista ||
     !botaoVerMais ||
@@ -124,9 +196,20 @@ function iniciarDepoimentos(pagina) {
     !campoNome ||
     !campoOpiniao ||
     !contador ||
-    !mensagem
+    !mensagem ||
+    !campoFoto ||
+    !nomeFoto
   )
     return;
+
+  campoFoto.addEventListener("change", () => {
+    nomeFoto.textContent =
+      campoFoto.files[0]?.name || "Nenhum arquivo escolhido";
+  });
+
+  formulario.addEventListener("reset", () => {
+    nomeFoto.textContent = "Nenhum arquivo escolhido";
+  });
 
   const visualizadorFoto = document.createElement("dialog");
   visualizadorFoto.className = "visualizador_foto";
