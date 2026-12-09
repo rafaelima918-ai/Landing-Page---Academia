@@ -1493,8 +1493,8 @@ h3 {
   }
 }
 
-/* MOBILE GRANDE (600px a 1032px): mesmo layout mobile, em escala maior */
-@media (min-width: 600px) and (max-width: 1032px) {
+/* MOBILE GRANDE (600px a 1032px e até 1376px de altura): mesmo layout e tipografia mobile */
+@media (min-width: 600px) and (max-width: 1032px) and (max-height: 1376px) {
   .imagem_mobile {
     display: block;
     position: absolute;
@@ -1517,7 +1517,7 @@ h3 {
   }
 
   .pagina_academia {
-    font-size: 26px;
+    font-size: 16px;
   }
 
   .conteiner {
@@ -1529,7 +1529,7 @@ h3 {
   }
 
   .logo {
-    font-size: 36px;
+    font-size: 23.2px;
   }
 
   .botao_menu {
@@ -1596,7 +1596,7 @@ h3 {
     min-height: 64px;
     padding: 22px 0;
     border-bottom: 1px solid #1f1a4d;
-    font-size: 28px;
+    font-size: 16.8px;
   }
 
   .botao_modalidades {
@@ -1654,7 +1654,7 @@ h3 {
   .link_modalidade {
     min-height: 48px;
     padding: 18px 11px;
-    font-size: 25px;
+    font-size: 15.2px;
   }
 
   .botao_menu_agendamento {
@@ -1662,7 +1662,7 @@ h3 {
     min-height: 64px;
     margin-top: 28px;
     padding: 20px;
-    font-size: 26px;
+    font-size: 16px;
   }
 
   .cabecalho {
@@ -1683,31 +1683,31 @@ h3 {
   }
 
   h1 {
-    font-size: 62px;
+    font-size: 41.6px;
   }
 
   h2 {
-    font-size: 49px;
+    font-size: 32px;
   }
 
   h3 {
-    font-size: 35px;
+    font-size: 22.4px;
   }
 
   .plano h3 {
-    font-size: 35px;
+    font-size: 22.4px;
   }
 
   .etiqueta {
     margin-bottom: 20px;
-    font-size: 22px;
+    font-size: 12px;
     letter-spacing: 3px;
   }
 
   .descricao_academia {
     max-width: 760px;
     margin: 26px 0 36px;
-    font-size: 28px;
+    font-size: 16px;
   }
 
   .acoes_agendamento {
@@ -1722,13 +1722,13 @@ h3 {
   .botao {
     min-height: 64px;
     padding: 20px 40px;
-    font-size: 30px;
+    font-size: 16px;
   }
 
   .botao_agendamento {
     min-height: 64px;
     padding: 13px 28px;
-    font-size: 24px;
+    font-size: 16px;
   }
 
   .indicadores_academia {
@@ -1739,11 +1739,11 @@ h3 {
   }
 
   .indicadores_academia strong {
-    font-size: 38px;
+    font-size: 24px;
   }
 
   .indicadores_academia span {
-    font-size: 22px;
+    font-size: 12.48px;
     display: block;
   }
 
@@ -1760,7 +1760,7 @@ h3 {
   .historia_academia p,
   .lista_contatos span,
   .depoimento blockquote {
-    font-size: 26px;
+    font-size: 16px;
   }
 
   .historia_academia p {
@@ -1774,7 +1774,7 @@ h3 {
 
   .diferenciais li {
     padding-left: 42px;
-    font-size: 26px;
+    font-size: 16px;
   }
 
   .sobre_academia,
@@ -1804,20 +1804,20 @@ h3 {
 
   .descricao_plano,
   .plano li {
-    font-size: 25px;
+    font-size: 14px;
   }
 
   .preco_plano {
     margin: 22px 0;
-    font-size: 62px;
+    font-size: 41.6px;
   }
 
   .preco_plano small {
-    font-size: 33px;
+    font-size: 14px;
   }
 
   .preco_plano span {
-    font-size: 26px;
+    font-size: 14px;
   }
 
   .plano ul {
@@ -1832,7 +1832,7 @@ h3 {
   .selo_plano {
     top: -20px;
     padding: 7px 22px;
-    font-size: 21px;
+    font-size: 12px;
   }
 
   .pagina_academia .depoimentos {
@@ -1856,18 +1856,18 @@ h3 {
   }
 
   .pagina_academia .depoimento figcaption {
-    font-size: 24px;
+    font-size: 16px;
   }
 
   .pagina_academia .estrelas {
-    font-size: 26px;
+    font-size: 16px;
   }
 
   .pagina_academia .botao_ver_mais {
     min-height: 48px;
     margin-top: 34px;
     padding: 12px 18px;
-    font-size: 25px;
+    font-size: 16px;
   }
 
   .pagina_academia .formulario_depoimento {
@@ -1883,14 +1883,14 @@ h3 {
 
   .pagina_academia .rotulo_formulario {
     margin-bottom: 11px;
-    font-size: 25px;
+    font-size: 16px;
   }
 
   .pagina_academia .campo_formulario {
     margin-bottom: 25px;
     padding: 20px;
     border-radius: 17px;
-    font-size: 26px;
+    font-size: 16px;
   }
 
   .pagina_academia textarea.campo_formulario {
@@ -1900,7 +1900,7 @@ h3 {
 
   .pagina_academia .contador_formulario {
     margin-bottom: 20px;
-    font-size: 23px;
+    font-size: 16px;
   }
 
   .pagina_academia .nota_formulario {
@@ -1912,17 +1912,17 @@ h3 {
   }
 
   .pagina_academia .opcoes_nota label {
-    font-size: 43px;
+    font-size: 16px;
   }
 
   .pagina_academia .mensagem_formulario {
     min-height: 29px;
     margin-bottom: 6px;
-    font-size: 25px;
+    font-size: 16px;
   }
 
   .pagina_academia .formulario_depoimento .botao {
-    font-size: 26px;
+    font-size: 16px;
   }
 
   .chamada {
@@ -1939,7 +1939,7 @@ h3 {
   }
 
   .lista_contatos strong {
-    font-size: 22px;
+    font-size: 12px;
   }
 
   .mapa_academia iframe {
@@ -1951,7 +1951,7 @@ h3 {
   }
 
   .rodape p {
-    font-size: 23px;
+    font-size: 14px;
   }
 
   .conteudo_rodape {
