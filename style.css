@@ -5,7 +5,7 @@
 /* ===== BASE: padrões gerais da página ===== */
 
 /* Padding e borda entram na largura */
-* {
+* { 
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -79,9 +79,8 @@ h3,
   letter-spacing: 0;
 }
 
-/* Tamanhos com clamp(mínimo, ideal, máximo) */
 h1 {
-  font-size: clamp(38.4px, 7vw, 72px);
+  font-size: 48px;
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: 0;
@@ -90,12 +89,12 @@ h1 span {
   color: #c6ff00;
 }
 h2 {
-  font-size: clamp(27.2px, 4.5vw, 38.4px);
+  font-size: 36px;
   font-weight: 700;
   margin-bottom: 16px;
 }
 h3 {
-  font-size: 22.4px;
+  font-size: 24px;
   font-weight: 700;
 }
 
@@ -103,7 +102,7 @@ h3 {
 .etiqueta {
   display: inline-block;
   color: #c6ff00;
-  font-size: 12.8px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -121,6 +120,7 @@ h3 {
   padding: 14px 28px;
   border-radius: 50px;
   border: 2px solid #c6ff00;
+  font-size: 16px;
   text-align: center;
   cursor: pointer;
   transition:
@@ -142,7 +142,7 @@ h3 {
 /* Versão pequena (usada no menu) */
 .botao_agendamento {
   padding: 9px 20px;
-  font-size: 14.4px;
+  font-size: 16px;
   min-height: 44px;
 }
 
@@ -218,7 +218,7 @@ h3 {
 
 /* Logo */
 .logo {
-  font-size: 25.6px;
+  font-size: 18px;
   font-weight: 800;
 }
 .logo span {
@@ -232,7 +232,7 @@ h3 {
   gap: 28px;
 }
 .link_navegacao {
-  font-size: 15.2px;
+  font-size: 15px;
   font-weight: 500;
   color: #a9a7c9;
   transition: color 0.2s;
@@ -338,7 +338,7 @@ h3 {
   display: block;
   padding: 10.4px 14.4px;
   border-radius: 10px;
-  font-size: 14.4px;
+  font-size: 15px;
   font-weight: 500;
   color: #f2f2f2;
   transition: opacity 0.2s;
@@ -403,7 +403,7 @@ h3 {
   max-width: 520px;
   color: #d3d1ee;
   margin: 22px 0 30px;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 /* Botões lado a lado (quebram de linha se faltar espaço) */
@@ -426,12 +426,12 @@ h3 {
 .indicadores_academia strong {
   display: block;
   font-family: "Montserrat", sans-serif;
-  font-size: 30.4px;
+  font-size: 18px;
   color: #c6ff00;
   line-height: 1;
 }
 .indicadores_academia span {
-  font-size: 13.6px;
+  font-size: 14px;
   color: #a9a7c9;
 }
 
@@ -455,6 +455,9 @@ h3 {
 }
 .cabecalho_secao p {
   color: #a9a7c9;
+}
+.cabecalho_secao p:not(.etiqueta) {
+  font-size: 16px;
 }
 
 /* ===== SOBRE: foto e texto ===== */
@@ -482,6 +485,7 @@ h3 {
 .historia_academia p {
   color: #a9a7c9;
   margin-bottom: 14px;
+  font-size: 16px;
 }
 
 /* Lista de diferenciais com "✓" verde antes de cada item */
@@ -494,6 +498,7 @@ h3 {
   padding-left: 30px;
   position: relative;
   font-weight: 500;
+  font-size: 16px;
 }
 .diferenciais li::before {
   content: "✓";
@@ -526,6 +531,10 @@ h3 {
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
+}
+
+.plano h3 {
+  font-size: 20px;
 }
 
 /* Plano em destaque (Premium) */
@@ -563,25 +572,25 @@ h3 {
 
 .descricao_plano {
   color: #a9a7c9;
-  font-size: 15.2px;
+  font-size: 14px;
   margin-top: 6px;
 }
 
 /* Preço grande em verde */
 .preco_plano {
   font-family: "Montserrat", sans-serif;
-  font-size: 48px;
+  font-size: 18px;
   font-weight: 800;
   margin: 20px 0;
   color: #c6ff00;
   line-height: 1;
 }
 .preco_plano small {
-  font-size: 20.8px;
+  font-size: 14px;
   margin-right: 4px;
 }
 .preco_plano span {
-  font-size: 16px;
+  font-size: 14px;
   color: #a9a7c9;
   font-family: "Roboto", sans-serif;
   font-weight: 400;
@@ -597,7 +606,7 @@ h3 {
 .plano li {
   padding-left: 26px;
   position: relative;
-  font-size: 15.2px;
+  font-size: 14px;
 }
 .plano li::before {
   content: "✓";
@@ -622,6 +631,7 @@ h3 {
 .chamada p {
   margin-bottom: 18px;
   font-weight: 500;
+  font-size: 16px;
 }
 
 @media (max-width: 1100px) {
@@ -653,12 +663,13 @@ h3 {
 .lista_contatos strong {
   display: block;
   color: #c6ff00;
-  font-size: 12.8px;
+  font-size: 12px;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 .lista_contatos span {
   color: #dcdaf0;
+  font-size: 16px;
 }
 
 /* Mapa com cantos arredondados e tom levemente escurecido (combina com o tema) */
@@ -686,7 +697,7 @@ h3 {
 }
 .rodape p {
   color: #a9a7c9;
-  font-size: 13.6px;
+  font-size: 14px;
 }
 
 /* ===== WHATSAPP FLUTUANTE ===== */
@@ -835,6 +846,11 @@ h3 {
   .logo {
     font-size: 24.8px;
   }
+
+  h3,
+  .plano h3 {
+    font-size: 22.4px;
+  }
 }
 
 /* TABLETS GRANDES (769px a 1100px) */
@@ -848,32 +864,36 @@ h3 {
   .lista_contatos span,
   .rodape p,
   .depoimento blockquote {
-    font-size: clamp(16px, 1.85vw, 19.2px);
+    font-size: 19.2px;
   }
 
   h2 {
-    font-size: clamp(34px, 4.1vw, 43px);
+    font-size: 43px;
   }
 
   h3 {
-    font-size: clamp(22.4px, 2.55vw, 26.4px);
+    font-size: 26.4px;
+  }
+
+  .plano h3 {
+    font-size: 26.4px;
   }
 
   .etiqueta,
   .lista_contatos strong {
-    font-size: clamp(12.8px, 1.48vw, 15.2px);
+    font-size: 15.2px;
   }
 
   .depoimento figcaption {
-    font-size: clamp(14.4px, 1.63vw, 16.8px);
+    font-size: 16.8px;
   }
 
   .link_navegacao {
-    font-size: clamp(14px, 1.95vw, 20px);
+    font-size: 20px;
   }
 
   .botao {
-    font-size: clamp(16.8px, 1.78vw, 18.4px);
+    font-size: 18.4px;
   }
 
   /* Mantém os itens alinhados e legíveis sem comprimir o cabeçalho do tablet. */
@@ -894,23 +914,23 @@ h3 {
   }
 
   .menu .link_navegacao {
-    font-size: clamp(14px, 1.95vw, 20px);
+    font-size: 20px;
     white-space: nowrap;
   }
 
   .menu .botao_menu_agendamento {
     min-height: 44px;
     padding: 8px 16px;
-    font-size: clamp(14px, 1.86vw, 19.2px);
+    font-size: 19.2px;
     white-space: nowrap;
   }
 
   .indicadores_academia strong {
-    font-size: clamp(30.4px, 3.5vw, 36px);
+    font-size: 36px;
   }
 
   .indicadores_academia span {
-    font-size: clamp(13.6px, 1.63vw, 16.8px);
+    font-size: 16.8px;
   }
 
   .apresentacao_academia {
@@ -935,19 +955,19 @@ h3 {
   }
 
   .preco_plano {
-    font-size: clamp(48px, 5.25vw, 54px);
+    font-size: 54px;
   }
 
   .preco_plano small {
-    font-size: clamp(20.8px, 2.17vw, 22.4px);
+    font-size: 22.4px;
   }
 
   .preco_plano span {
-    font-size: clamp(16px, 1.7vw, 17.6px);
+    font-size: 17.6px;
   }
 
   .selo_plano {
-    font-size: clamp(12px, 1.32vw, 13.6px);
+    font-size: 13.6px;
   }
 }
 
@@ -964,8 +984,8 @@ h3 {
   display: none;
 }
 
-/* MOBILE (até 600px) */
-@media (max-width: 600px) {
+/* MOBILE PEQUENO (até 599px) */
+@media (max-width: 599px) {
 
   .imagem_mobile {
   display: block;
@@ -1125,7 +1145,7 @@ h3 {
   }
 
   h1 {
-    font-size: clamp(32px, 9.5vw, 41.6px);
+    font-size: 41.6px;
   }
   .descricao_academia {
     font-size: 16px;
@@ -1160,7 +1180,11 @@ h3 {
     padding: 40px 0;
   }
   h2 {
-    font-size: clamp(25.6px, 7.5vw, 32px);
+    font-size: 32px;
+  }
+  h3,
+  .plano h3 {
+    font-size: 22.4px;
   }
   .cabecalho_secao {
     margin-bottom: 24px;
@@ -1267,13 +1291,13 @@ h3 {
     height: 80px;
   }
   .logo {
-    font-size: 30.4px;
+    font-size: 18px;
   }
   .menu {
     gap: 36px;
   }
   .link_navegacao {
-    font-size: 16.8px;
+    font-size: 15px;
   }
   .botao_agendamento {
     padding: 9.6px 24px;
@@ -1288,5 +1312,756 @@ h3 {
   object-fit: cover;
   border-radius: 8px;
   margin: 10px 0;
+}
+
+/* SOMENTE 1032x1376: sobre com imagem no topo e fundo azul reduzido */
+@media (width: 1032px) and (height: 1376px) {
+  #sobre {
+    padding: 32px 0;
+  }
+
+  .sobre_academia {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .foto_estrutura,
+  .historia_academia {
+    width: 100%;
+  }
+}
+
+/* DESKTOP (1366x768 a 1920x1080): tipografia padronizada */
+@media (min-width: 1366px) and (max-width: 1920px) and (min-height: 768px) and (max-height: 1080px) {
+  body.pagina_academia h1 {
+    font-size: 48px;
+  }
+
+  body.pagina_academia h2 {
+    font-size: 36px;
+  }
+
+  body.pagina_academia h3 {
+    font-size: 24px;
+  }
+
+  body.pagina_academia .plano h3 {
+    font-size: 20px;
+  }
+
+  body.pagina_academia .etiqueta {
+    font-size: 12px;
+  }
+
+  body.pagina_academia .logo {
+    font-size: 18px;
+  }
+
+  body.pagina_academia .link_navegacao {
+    font-size: 15px;
+  }
+
+  body.pagina_academia .link_modalidade {
+    font-size: 15px;
+  }
+
+  body.pagina_academia .botao {
+    min-height: 50px;
+    padding: 15px 30px;
+    font-size: 16px;
+  }
+
+  body.pagina_academia .botao_agendamento {
+    min-height: 46px;
+    padding: 10.6px 26px;
+    font-size: 16px;
+  }
+
+  body.pagina_academia .descricao_academia {
+    font-size: 16px;
+  }
+
+  body.pagina_academia .indicadores_academia strong {
+    font-size: 18px;
+  }
+
+  body.pagina_academia .indicadores_academia span {
+    font-size: 14px;
+  }
+
+  body.pagina_academia .cabecalho_secao p:not(.etiqueta),
+  body.pagina_academia .historia_academia p,
+  body.pagina_academia .chamada p,
+  body.pagina_academia .lista_contatos span,
+  body.pagina_academia .depoimento blockquote {
+    font-size: 16px;
+  }
+
+  body.pagina_academia .diferenciais li {
+    font-size: 16px;
+  }
+
+  body.pagina_academia .descricao_plano,
+  body.pagina_academia .plano li {
+    font-size: 14px;
+  }
+
+  body.pagina_academia .selo_plano {
+    font-size: 12px;
+  }
+
+  body.pagina_academia .preco_plano {
+    font-size: 18px;
+  }
+
+  body.pagina_academia .preco_plano small {
+    font-size: 14px;
+  }
+
+  body.pagina_academia .preco_plano span {
+    font-size: 14px;
+  }
+
+  body.pagina_academia .lista_contatos strong {
+    font-size: 12px;
+  }
+
+  body.pagina_academia .rodape p {
+    font-size: 14px;
+  }
+
+  body.pagina_academia .depoimento figcaption {
+    font-size: 14px;
+  }
+
+  body.pagina_academia .estrelas {
+    font-size: 16px;
+  }
+
+  body.pagina_academia .botao_ver_mais {
+    min-height: 50px;
+    padding: 12px 20px;
+    font-size: 16px;
+  }
+
+  body.pagina_academia .rotulo_formulario {
+    font-size: 14px;
+  }
+
+  body.pagina_academia .campo_formulario {
+    padding: 16px;
+    font-size: 16px;
+  }
+
+  body.pagina_academia textarea.campo_formulario {
+    min-height: 74px;
+  }
+
+  body.pagina_academia .contador_formulario,
+  body.pagina_academia .visualizador_foto_mensagem {
+    font-size: 12px;
+  }
+
+  body.pagina_academia .nome_foto {
+    font-size: 12px;
+  }
+
+  body.pagina_academia .opcoes_nota label {
+    font-size: 28px;
+  }
+
+  body.pagina_academia .mensagem_formulario {
+    font-size: 14px;
+  }
+
+  body.pagina_academia .formulario_depoimento .botao {
+    min-height: 50px;
+    padding: 15px 30px;
+    font-size: 16px;
+  }
+
+  body.pagina_academia .formulario_depoimento .botao.foto {
+    min-height: 40px;
+    padding: 9px 22px;
+    font-size: 16px;
+  }
+
+  body.pagina_academia .visualizador_foto_logo {
+    font-size: 18px;
+  }
+
+  body.pagina_academia .visualizador_foto_baixar {
+    height: 38px;
+    padding: 0 12px;
+    font-size: 16px;
+  }
+
+  body.pagina_academia .visualizador_foto_fechar {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+}
+
+/* MOBILE GRANDE (600px a 1032px): mesmo layout mobile, em escala maior */
+@media (min-width: 600px) and (max-width: 1032px) {
+  .imagem_mobile {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .apresentacao_academia {
+    position: relative;
+    min-height: 1000px;
+    overflow: hidden;
+  }
+
+  .conteudo_apresentacao {
+    position: relative;
+    z-index: 1;
+  }
+
+  .pagina_academia {
+    font-size: 26px;
+  }
+
+  .conteiner {
+    width: calc(100% - 48px);
+  }
+
+  .conteudo_cabecalho {
+    height: 96px;
+  }
+
+  .logo {
+    font-size: 36px;
+  }
+
+  .botao_menu {
+    display: flex;
+    width: 64px;
+    height: 64px;
+    gap: 8px;
+  }
+
+  .botao_menu span {
+    width: 36px;
+    height: 4px;
+  }
+
+  .botao_menu_aberto span:nth-child(1) {
+    transform: translateY(12px) rotate(45deg);
+  }
+
+  .botao_menu_aberto span:nth-child(3) {
+    transform: translateY(-12px) rotate(-45deg);
+  }
+
+  .menu {
+    position: fixed;
+    inset: 96px 0 auto 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: 1000px;
+    overflow-y: auto;
+    background: rgba(10, 8, 32, 0.98);
+    padding: 12px 22px 34px;
+    border-bottom: 1px solid #1f1a4d;
+    transform: translateY(-120%);
+    visibility: hidden;
+    transition:
+      transform 0.3s,
+      visibility 0.3s;
+  }
+
+  .menu_aberto {
+    transform: translateY(0);
+    visibility: visible;
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  .cabecalho::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(6, 5, 20, 0.85);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .cabecalho_menu_aberto::after {
+    opacity: 1;
+  }
+
+  .link_navegacao {
+    width: 100%;
+    min-height: 64px;
+    padding: 22px 0;
+    border-bottom: 1px solid #1f1a4d;
+    font-size: 28px;
+  }
+
+  .botao_modalidades {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 64px;
+    text-align: left;
+  }
+
+  .item_navegacao {
+    width: 100%;
+  }
+
+  .seta_modalidades {
+    width: 9px;
+    height: 9px;
+    margin: -3px 0 0 11px;
+  }
+
+  .lista_modalidades {
+    position: static;
+    width: auto;
+    padding-top: 0;
+    opacity: 1;
+    visibility: hidden;
+    transform: none;
+    max-height: 0;
+    overflow: hidden;
+    transition:
+      max-height 0.3s,
+      visibility 0.3s;
+  }
+
+  .modalidades_abertas {
+    visibility: visible;
+    max-height: 680px;
+  }
+
+  .seta_modalidades_aberta {
+    transform: rotate(-135deg);
+  }
+
+  .grade_modalidades {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 17px;
+    padding: 11px 0 17px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .link_modalidade {
+    min-height: 48px;
+    padding: 18px 11px;
+    font-size: 25px;
+  }
+
+  .botao_menu_agendamento {
+    width: 100%;
+    min-height: 64px;
+    margin-top: 28px;
+    padding: 20px;
+    font-size: 26px;
+  }
+
+  .cabecalho {
+    background: rgba(10, 8, 32, 0.82);
+  }
+
+  .cabecalho_rolado {
+    backdrop-filter: none;
+  }
+
+  .apresentacao_academia {
+    min-height: 1000px;
+    padding: 136px 0 68px;
+    background:
+      linear-gradient(180deg, rgba(10, 8, 32, 0.82), rgba(10, 8, 32, 0.94)),
+      url("https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=800&q=60")
+        65% center / cover no-repeat;
+  }
+
+  h1 {
+    font-size: 62px;
+  }
+
+  h2 {
+    font-size: 49px;
+  }
+
+  h3 {
+    font-size: 35px;
+  }
+
+  .plano h3 {
+    font-size: 35px;
+  }
+
+  .etiqueta {
+    margin-bottom: 20px;
+    font-size: 22px;
+    letter-spacing: 3px;
+  }
+
+  .descricao_academia {
+    max-width: 760px;
+    margin: 26px 0 36px;
+    font-size: 28px;
+  }
+
+  .acoes_agendamento {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .acoes_agendamento .botao {
+    width: 100%;
+  }
+
+  .botao {
+    min-height: 64px;
+    padding: 20px 40px;
+    font-size: 30px;
+  }
+
+  .botao_agendamento {
+    min-height: 64px;
+    padding: 13px 28px;
+    font-size: 24px;
+  }
+
+  .indicadores_academia {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 50px;
+  }
+
+  .indicadores_academia strong {
+    font-size: 38px;
+  }
+
+  .indicadores_academia span {
+    font-size: 22px;
+    display: block;
+  }
+
+  .secao {
+    padding: 56px 0;
+  }
+
+  .cabecalho_secao {
+    max-width: 860px;
+    margin-bottom: 34px;
+  }
+
+  .cabecalho_secao p,
+  .historia_academia p,
+  .lista_contatos span,
+  .depoimento blockquote {
+    font-size: 26px;
+  }
+
+  .historia_academia p {
+    margin-bottom: 20px;
+  }
+
+  .diferenciais {
+    gap: 17px;
+    margin-top: 34px;
+  }
+
+  .diferenciais li {
+    padding-left: 42px;
+    font-size: 26px;
+  }
+
+  .sobre_academia,
+  .localizacao {
+    gap: 40px;
+  }
+
+  .foto_estrutura img {
+    max-height: 580px;
+    border-radius: 20px;
+  }
+
+  .planos {
+    width: 100%;
+    max-width: none;
+    gap: 26px;
+  }
+
+  .plano {
+    width: 100%;
+    padding: 42px 32px;
+  }
+
+  .plano .botao {
+    width: 100%;
+  }
+
+  .descricao_plano,
+  .plano li {
+    font-size: 25px;
+  }
+
+  .preco_plano {
+    margin: 22px 0;
+    font-size: 62px;
+  }
+
+  .preco_plano small {
+    font-size: 33px;
+  }
+
+  .preco_plano span {
+    font-size: 26px;
+  }
+
+  .plano ul {
+    gap: 17px;
+    margin-bottom: 42px;
+  }
+
+  .plano li {
+    padding-left: 36px;
+  }
+
+  .selo_plano {
+    top: -20px;
+    padding: 7px 22px;
+    font-size: 21px;
+  }
+
+  .pagina_academia .depoimentos {
+    width: 100%;
+    max-width: none;
+    gap: 26px;
+  }
+
+  .pagina_academia .depoimento {
+    width: 100%;
+    padding: 34px;
+  }
+
+  .pagina_academia .depoimento_cabecalho {
+    gap: 17px;
+    margin-bottom: 22px;
+  }
+
+  .pagina_academia .depoimento_conteudo_com_foto {
+    gap: 22px;
+  }
+
+  .pagina_academia .depoimento figcaption {
+    font-size: 24px;
+  }
+
+  .pagina_academia .estrelas {
+    font-size: 26px;
+  }
+
+  .pagina_academia .botao_ver_mais {
+    min-height: 48px;
+    margin-top: 34px;
+    padding: 12px 18px;
+    font-size: 25px;
+  }
+
+  .pagina_academia .formulario_depoimento {
+    width: 100%;
+    max-width: none;
+    margin-top: 34px;
+    padding: 42px;
+  }
+
+  .pagina_academia .formulario_depoimento h3 {
+    margin-bottom: 28px;
+  }
+
+  .pagina_academia .rotulo_formulario {
+    margin-bottom: 11px;
+    font-size: 25px;
+  }
+
+  .pagina_academia .campo_formulario {
+    margin-bottom: 25px;
+    padding: 20px;
+    border-radius: 17px;
+    font-size: 26px;
+  }
+
+  .pagina_academia textarea.campo_formulario {
+    min-height: 101px;
+    margin-bottom: 8px;
+  }
+
+  .pagina_academia .contador_formulario {
+    margin-bottom: 20px;
+    font-size: 23px;
+  }
+
+  .pagina_academia .nota_formulario {
+    margin-bottom: 25px;
+  }
+
+  .pagina_academia .opcoes_nota {
+    gap: 8px;
+  }
+
+  .pagina_academia .opcoes_nota label {
+    font-size: 43px;
+  }
+
+  .pagina_academia .mensagem_formulario {
+    min-height: 29px;
+    margin-bottom: 6px;
+    font-size: 25px;
+  }
+
+  .pagina_academia .formulario_depoimento .botao {
+    font-size: 26px;
+  }
+
+  .pagina_academia .formulario_depoimento .botao.foto {
+    min-height: 54px;
+    padding: 10px 28px;
+    font-size: 24px;
+  }
+
+  .pagina_academia .nome_foto {
+    margin: 11px 0 20px;
+    font-size: 22px;
+  }
+
+  .chamada {
+    padding: 45px 0;
+  }
+
+  .chamada .botao {
+    width: 100%;
+  }
+
+  .lista_contatos {
+    gap: 31px;
+    margin-top: 36px;
+  }
+
+  .lista_contatos strong {
+    font-size: 22px;
+  }
+
+  .mapa_academia iframe {
+    height: 392px;
+  }
+
+  .rodape {
+    padding: 42px 0;
+  }
+
+  .rodape p {
+    font-size: 23px;
+  }
+
+  .conteudo_rodape {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .whatsapp_flutuante {
+    right: 28px;
+    bottom: 28px;
+    width: 81px;
+    height: 81px;
+  }
+
+  .whatsapp_flutuante svg {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* A partir de 1366x768: formulário de opinião proporcional aos feedbacks */
+@media (min-width: 1366px) and (min-height: 768px) {
+  .pagina_academia .formulario_depoimento {
+    max-width: 400px;
+  }
+}
+
+/* A partir de 1032x1376: formulário com espaçamento interno reduzido */
+@media (min-width: 1032px) and (min-height: 1376px) {
+  .pagina_academia .formulario_depoimento button[type="submit"] {
+    display: block;
+    width: 60%;
+    margin-inline: auto;
+  }
+
+  .pagina_academia .formulario_depoimento {
+    padding: 24px;
+  }
+
+  .pagina_academia .formulario_depoimento h3 {
+    margin-bottom: 12px;
+  }
+
+  .pagina_academia .rotulo_formulario {
+    margin-bottom: 6px;
+  }
+
+  .pagina_academia .campo_formulario {
+    margin-bottom: 10px;
+    padding: 12px;
+  }
+
+  .pagina_academia textarea.campo_formulario {
+    min-height: 72px;
+    margin-bottom: 4px;
+  }
+
+  .pagina_academia .contador_formulario {
+    margin-bottom: 8px;
+  }
+
+  .pagina_academia .nota_formulario {
+    margin-bottom: 10px;
+  }
+
+  .pagina_academia .opcoes_nota {
+    gap: 6px;
+  }
+
+  .pagina_academia .mensagem_formulario {
+    margin-bottom: 2px;
+  }
+
+  .pagina_academia .formulario_depoimento .botao.foto {
+    min-height: 38px;
+    padding: 7px 20px;
+  }
+
+  .pagina_academia .nome_foto {
+    margin: 8px 0 14px;
+  }
+}
+
+/* Abaixo de 1032x1376: botão enviar com 10% menos largura */
+@media (max-width: 1031px), (width: 1032px) and (max-height: 1375px) {
+  .pagina_academia .formulario_depoimento button[type="submit"] {
+    display: block;
+    width: 90%;
+    margin-inline: auto;
+  }
 }
   

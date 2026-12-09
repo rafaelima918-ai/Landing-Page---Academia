@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta
     content="Academia Titan Fit: musculação, funcional, aulas coletivas e personal. Agende sua aula experimental grátis pelo WhatsApp."
     name="description" />
@@ -80,7 +80,7 @@
           </div>
         </div>
         <a class="link_navegacao" href="#servicos"> Planos </a>
-        <a class="link_navegacao" href="#depoimentos"> Depoimentos </a>
+        <a class="link_navegacao" href="#depoimentos"> Feedback </a>
         <a class="link_navegacao" href="#localizacao"> Localização </a>
         <a class="botao botao_agendamento contato_whatsapp botao_menu_agendamento"
           data-mensagem="Olá! Quero agendar uma aula experimental." href="#"> Agendar </a>
@@ -232,13 +232,16 @@
     <section class="secao" id="depoimentos">
       <div class="conteiner">
         <div class="cabecalho_secao animacao_entrada">
-          <p class="etiqueta">Depoimentos</p>
+          <p class="etiqueta">Feedback</p>
           <h2>Quem treina aqui, recomenda</h2>
         </div>
         <div class="depoimentos">
         </div>
         <button class="botao_ver_mais" id="botaoVerMais" type="button" hidden>
           Ver mais <span aria-hidden="true">↓</span>
+        </button>
+        <button class="botao_ver_mais" id="botaoVoltar" type="button" hidden>
+          Voltar <span aria-hidden="true">↑</span>
         </button>
 
         <!-- ===== DEIXE SUA OPINIÃO ===== -->
@@ -269,14 +272,23 @@
             </div>
           </fieldset>
 
-          <label class="rotulo_formulario" for="campoOpiniao">Sua opinião:</label>
+          <div class="linha_campo_opiniao">
+            <label class="rotulo_formulario" for="campoOpiniao">Sua opinião:</label>
+            <div class="acoes_foto">
+              <label aria-label="Adicionar foto (opcional)" for="foto" class="botao foto">
+                <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
+                  <path d="M8.5 12.5l6.4-6.4a3 3 0 0 1 4.2 4.2l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.2-8.2"
+                    stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                </svg>
+              </label>
+              <small id="nomeFoto" class="nome_foto">Nenhum arquivo escolhido</small>
+            </div>
+          </div>
           <textarea class="campo_formulario" id="campoOpiniao" maxlength="160" name="opiniao"
             placeholder="Conta como foi sua experiência na Titan Fit" required rows="2"></textarea>
           <small class="contador_formulario" id="contadorOpiniao">0/160</small>
 
           <input type="file" id="foto" accept="image/*">
-          <label for="foto" class="botao foto">Adicionar foto (opcional)</label>
-          <small id="nomeFoto" class="nome_foto">Nenhum arquivo escolhido</small>
 
           <p class="mensagem_formulario" id="mensagemFormulario" role="alert"></p>
 
@@ -314,6 +326,10 @@
             <li>
               <strong> WhatsApp </strong>
               <span> (85) 90000-0000 </span>
+            </li>
+            <li>
+              <strong> Instagram </strong>
+              <span> @USUÁRIO </span>
             </li>
           </ul>
         </div>

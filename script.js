@@ -1,5 +1,5 @@
 const NUMERO_WHATSAPP = "5585900000000";
-const LARGURA_MOBILE = 600;
+const LARGURA_MOBILE = 1032;
 function montarLinkWhatsApp(mensagem) {
   return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
 }

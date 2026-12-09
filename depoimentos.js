@@ -110,6 +110,7 @@ function iniciarDepoimentos(pagina) {
   // Busca os elementos da interface necessários para mostrar e cadastrar depoimentos.
   const lista = pagina.querySelector(".depoimentos");
   const botaoVerMais = pagina.querySelector("#botaoVerMais");
+  const botaoVoltar = pagina.querySelector("#botaoVoltar");
   const formulario = pagina.querySelector("#formDepoimento");
   const campoNome = pagina.querySelector("#campoNome");
   const campoOpiniao = pagina.querySelector("#campoOpiniao");
@@ -118,6 +119,7 @@ function iniciarDepoimentos(pagina) {
   if (
     !lista ||
     !botaoVerMais ||
+    !botaoVoltar ||
     !formulario ||
     !campoNome ||
     !campoOpiniao ||
@@ -297,33 +299,36 @@ function iniciarDepoimentos(pagina) {
     visualizadorFoto.showModal();
   });
 
-  // Indica quantos cartões já foram exibidos para controlar o botão "Ver mais".
-  let inicioPagina = 0;
+  // Limita a lista a três cards inicialmente e quatro após "Ver mais".
+  let limiteExibido = 3;
 
   // Atualiza a lista exibida. slice().reverse() mostra primeiro os depoimentos mais novos.
   const atualizarPagina = () => {
     const depoimentos = lerDepoimentos().slice().reverse();
-    const paginaAtual = depoimentos.slice(inicioPagina, inicioPagina + 3);
+    const paginaAtual = depoimentos.slice(0, limiteExibido);
 
     lista.replaceChildren(
       ...paginaAtual.map((dados) => criarDepoimento(dados, false)),
     );
 
-    botaoVerMais.hidden = inicioPagina + 3 >= depoimentos.length;
+    botaoVerMais.hidden = limiteExibido >= 4 || depoimentos.length <= 3;
+    botaoVoltar.hidden = limiteExibido <= 3;
   };
 
   // Carrega imediatamente os primeiros três depoimentos ao abrir a página.
   atualizarPagina();
 
-  // Ao clicar em "Ver mais", acrescenta três cartões à página atual.
+  // Ao clicar em "Ver mais", mostra o quarto card, sem ultrapassar quatro.
   botaoVerMais.addEventListener("click", () => {
     const depoimentos = lerDepoimentos();
-    inicioPagina += 3;
+    limiteExibido = Math.min(depoimentos.length, 4);
     atualizarPagina();
+  });
 
-    if (inicioPagina + 3 >= depoimentos.length) {
-      botaoVerMais.hidden = true;
-    }
+  // Retorna aos três cards iniciais.
+  botaoVoltar.addEventListener("click", () => {
+    limiteExibido = 3;
+    atualizarPagina();
   });
 
   // Ajusta automaticamente a altura do campo de opinião ao seu conteúdo.
@@ -393,7 +398,7 @@ function iniciarDepoimentos(pagina) {
         card || indiceRemovido >= 0
           ? "Comentário removido."
           : "Nenhum comentário encontrado.";
-      inicioPagina = 0;
+      limiteExibido = 3;
       atualizarPagina();
       formulario.reset();
       contador.textContent = "0/160";
@@ -438,7 +443,7 @@ function iniciarDepoimentos(pagina) {
     }
 
     // Reinicia a listagem para mostrar o cadastro mais recente no início.
-    inicioPagina = 0;
+    limiteExibido = 3;
     atualizarPagina();
     const card = lista.firstElementChild;
     if (card) {
