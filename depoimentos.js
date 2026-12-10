@@ -229,18 +229,13 @@ function iniciarDepoimentos(pagina) {
   const acoesVisualizador = document.createElement("div");
   acoesVisualizador.className = "visualizador_foto_acoes";
 
-  const botaoBaixarFoto = document.createElement("button");
-  botaoBaixarFoto.className = "visualizador_foto_baixar";
-  botaoBaixarFoto.type = "button";
-  botaoBaixarFoto.textContent = "Baixar";
-
   const botaoFecharFoto = document.createElement("button");
   botaoFecharFoto.className = "visualizador_foto_fechar";
   botaoFecharFoto.type = "button";
   botaoFecharFoto.setAttribute("aria-label", "Fechar visualização da foto");
   botaoFecharFoto.textContent = "×";
 
-  acoesVisualizador.append(botaoBaixarFoto, botaoFecharFoto);
+  acoesVisualizador.append(botaoFecharFoto);
   cabecalhoVisualizador.append(marcaVisualizador, acoesVisualizador);
 
   const imagemAmpliada = document.createElement("img");
@@ -250,113 +245,6 @@ function iniciarDepoimentos(pagina) {
   mensagemDownload.hidden = true;
   visualizadorFoto.append(cabecalhoVisualizador, imagemAmpliada, mensagemDownload);
   document.body.append(visualizadorFoto);
-
-  botaoBaixarFoto.addEventListener("click", () => {
-    mensagemDownload.textContent = "";
-    mensagemDownload.hidden = true;
-
-    if (!imagemAmpliada.complete || !imagemAmpliada.naturalWidth) {
-      mensagemDownload.textContent = "A imagem ainda não está pronta para baixar.";
-      mensagemDownload.hidden = false;
-      return;
-    }
-
-    const areaVisualizador = visualizadorFoto.getBoundingClientRect();
-    const areaImagem = imagemAmpliada.getBoundingClientRect();
-    if (!areaImagem.width || !areaImagem.height) {
-      mensagemDownload.textContent = "Não foi possível medir a imagem para baixar.";
-      mensagemDownload.hidden = false;
-      return;
-    }
-
-    // Exporta a composição pelo menos na resolução nativa da foto.
-    const escala = Math.ceil(
-      Math.max(
-        2,
-        imagemAmpliada.naturalWidth / areaImagem.width,
-        imagemAmpliada.naturalHeight / areaImagem.height,
-      ),
-    );
-    const areaTexto = document.createRange();
-    areaTexto.selectNodeContents(marcaVisualizador.firstChild);
-    const areaTitan = areaTexto.getBoundingClientRect();
-    const areaFit = destaqueMarca.getBoundingClientRect();
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.ceil(areaVisualizador.width * escala);
-    canvas.height = Math.ceil(areaVisualizador.height * escala);
-
-    const contexto = canvas.getContext("2d");
-    if (!contexto) {
-      mensagemDownload.textContent = "Não foi possível preparar o arquivo.";
-      mensagemDownload.hidden = false;
-      return;
-    }
-
-    // Exporta o painel com fundo, marca e enquadramento iguais aos do visualizador.
-    contexto.scale(escala, escala);
-    const estiloPainel = getComputedStyle(visualizadorFoto);
-    contexto.fillStyle = estiloPainel.backgroundColor;
-    contexto.strokeStyle = estiloPainel.borderColor;
-    contexto.lineWidth = 1;
-    contexto.beginPath();
-    contexto.roundRect(
-      0.5,
-      0.5,
-      areaVisualizador.width - 1,
-      areaVisualizador.height - 1,
-      14,
-    );
-    contexto.fill();
-    contexto.stroke();
-
-    const fonteMarca = getComputedStyle(marcaVisualizador);
-    contexto.font = fonteMarca.font;
-    contexto.textBaseline = "top";
-    contexto.fillStyle = fonteMarca.color;
-    contexto.fillText(
-      "TITAN",
-      areaTitan.left - areaVisualizador.left,
-      areaTitan.top - areaVisualizador.top,
-    );
-    contexto.fillStyle = getComputedStyle(destaqueMarca).color;
-    contexto.fillText(
-      "FIT",
-      areaFit.left - areaVisualizador.left,
-      areaFit.top - areaVisualizador.top,
-    );
-
-    const xImagem = areaImagem.left - areaVisualizador.left;
-    const yImagem = areaImagem.top - areaVisualizador.top;
-    contexto.save();
-    contexto.beginPath();
-    contexto.roundRect(xImagem, yImagem, areaImagem.width, areaImagem.height, 8);
-    contexto.clip();
-    contexto.drawImage(
-      imagemAmpliada,
-      xImagem,
-      yImagem,
-      areaImagem.width,
-      areaImagem.height,
-    );
-    contexto.restore();
-
-    canvas.toBlob((arquivo) => {
-      if (!arquivo) {
-        mensagemDownload.textContent = "Não foi possível gerar o arquivo.";
-        mensagemDownload.hidden = false;
-        return;
-      }
-
-      const urlArquivo = URL.createObjectURL(arquivo);
-      const linkDownload = document.createElement("a");
-      linkDownload.href = urlArquivo;
-      linkDownload.download = "titan-fit-depoimento.png";
-      linkDownload.click();
-      window.setTimeout(() => URL.revokeObjectURL(urlArquivo), 1000);
-      mensagemDownload.textContent = "Download iniciado.";
-      mensagemDownload.hidden = false;
-    }, "image/png");
-  });
 
   botaoFecharFoto.addEventListener("click", () => visualizadorFoto.close());
   visualizadorFoto.addEventListener("keydown", (evento) => {
