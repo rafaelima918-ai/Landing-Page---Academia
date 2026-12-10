@@ -80,9 +80,9 @@
   position: fixed;
   inset: 0;
   width: fit-content;
-  max-width: 90vw;
-  max-height: 90vh;
-  max-height: 90dvh;
+  max-width: 96vw;
+  max-height: 96vh;
+  max-height: 96dvh;
   margin: auto;
   padding: 10px;
   overflow: auto;
@@ -99,9 +99,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+<<<<<<< HEAD
   margin-bottom: 16px;
   padding: 0;
   background: #171340;
+=======
+  margin-bottom: 8px;
+>>>>>>> bd3230b2c92d427e11f47bab77091a3babddd599
 }
 .visualizador_foto_logo {
   color: #f2f2f2;
@@ -112,6 +116,10 @@
   align-items: center;
   gap: 6px;
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> bd3230b2c92d427e11f47bab77091a3babddd599
 .visualizador_foto::backdrop {
   background: rgba(0, 0, 0, 0.85);
 }
@@ -120,8 +128,8 @@
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: calc(90vh - 100px);
-  max-height: calc(90dvh - 100px);
+  max-height: calc(96vh - 60px);
+  max-height: calc(96dvh - 60px);
   margin-inline: auto;
   border-radius: 8px;
   object-fit: contain;
