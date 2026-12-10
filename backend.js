@@ -96,12 +96,19 @@ function isRateLimited(ip, limit, windowMs) {
   return entry.count > limit;
 }
 
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, entry] of rateLimits) {
+    if (now >= entry.resetAt) rateLimits.delete(key);
+  }
+}, 60_000).unref();
+
 function setSecurityHeaders(res) {
   res.setHeader(
     "Content-Security-Policy",
     [
       "default-src 'self'",
-      "img-src 'self' data: https://images.unsplash.com",
+      "img-src 'self' data: blob: https://images.unsplash.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
       "script-src 'self'",

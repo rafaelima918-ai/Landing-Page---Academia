@@ -1,5 +1,3 @@
-const CHAVE_DEPOIMENTOS = "titanfit_depoimentos";
-
 function criarElemento(tag, classe, texto) {
   const elemento = document.createElement(tag);
   if (classe) elemento.className = classe;
@@ -76,43 +74,40 @@ function lerFoto(arquivo) {
   });
 }
 
-// ===== TEXTO =====
-function normalizarTexto(texto) {
-  return texto
-    .trim()
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-}
+// ===== API =====
+async function solicitarApi(url, opcoes = {}) {
+  const resposta = await fetch(url, {
+    credentials: "same-origin",
+    ...opcoes,
+  });
 
-function interpretarComandoRemocao(texto) {
-  const comando = normalizarTexto(texto);
-  if (comando === "remover comentario") {
-    return { remover: true, nome: null };
-  }
-
-  const correspondencia = comando.match(/^@(.+?)\s+remover comentario$/);
-  return correspondencia
-    ? { remover: true, nome: correspondencia[1].trim() }
-    : { remover: false, nome: null };
-}
-
-// ===== ARMAZENAMENTO =====
-function lerDepoimentos() {
+  let dados;
   try {
-    return JSON.parse(localStorage.getItem(CHAVE_DEPOIMENTOS)) || [];
+    dados = await resposta.json();
   } catch (erro) {
-    return [];
+    throw new Error("Não foi possível processar a resposta do servidor.");
   }
+
+  if (!resposta.ok) {
+    throw new Error(dados.erro || "Não foi possível acessar o servidor.");
+  }
+  return dados;
 }
 
-function salvarDepoimentos(depoimentos) {
-  try {
-    localStorage.setItem(CHAVE_DEPOIMENTOS, JSON.stringify(depoimentos));
-    return true;
-  } catch (erro) {
-    return false;
+async function buscarDepoimentos() {
+  const dados = await solicitarApi("/api/depoimentos?limit=100");
+  if (!Array.isArray(dados.depoimentos)) {
+    throw new Error("Resposta inválida do servidor.");
   }
+  return dados.depoimentos;
+}
+
+async function enviarDepoimento(dados) {
+  return solicitarApi("/api/depoimentos", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dados),
+  });
 }
 
 // ===== CARTÕES =====
@@ -245,9 +240,17 @@ function iniciarDepoimentos(pagina) {
   });
 
   let limiteExibido = 3;
+  let depoimentos = [];
 
-  function atualizarPagina() {
-    const depoimentos = lerDepoimentos().slice().reverse();
+  async function atualizarPagina() {
+    try {
+      depoimentos = await buscarDepoimentos();
+    } catch (erro) {
+      mensagem.textContent =
+        erro.message || "Não foi possível carregar os depoimentos.";
+      return false;
+    }
+
     const exibidos = depoimentos.slice(0, limiteExibido);
     lista.replaceChildren(
       ...exibidos.map((dados) => criarDepoimento(dados, false)),
@@ -255,11 +258,12 @@ function iniciarDepoimentos(pagina) {
     botaoVerMais.hidden =
       limiteExibido >= depoimentos.length || depoimentos.length <= 3;
     botaoVoltar.hidden = limiteExibido <= 3;
+    return true;
   }
 
   atualizarPagina();
   botaoVerMais.addEventListener("click", () => {
-    limiteExibido = lerDepoimentos().length;
+    limiteExibido = depoimentos.length;
     atualizarPagina();
   });
   botaoVoltar.addEventListener("click", () => {
@@ -283,53 +287,6 @@ function iniciarDepoimentos(pagina) {
     const nome = campoNome.value.trim();
     const opiniao = campoOpiniao.value.trim();
     const nota = formulario.querySelector('input[name="nota"]:checked');
-    const comando = interpretarComandoRemocao(opiniao);
-
-    if (comando.remover) {
-      const salvos = lerDepoimentos();
-      const nomeNormalizado =
-        comando.nome ||
-        (salvos.length ? normalizarTexto(salvos[salvos.length - 1].nome) : null);
-      let indiceRemovido = -1;
-
-      if (nomeNormalizado !== null) {
-        for (let indice = salvos.length - 1; indice >= 0; indice--) {
-          if (normalizarTexto(salvos[indice].nome) === nomeNormalizado) {
-            indiceRemovido = indice;
-            break;
-          }
-        }
-      }
-
-      if (indiceRemovido >= 0) {
-        salvos.splice(indiceRemovido, 1);
-        if (!salvarDepoimentos(salvos)) {
-          mensagem.textContent =
-            "Não foi possível salvar a remoção no armazenamento do navegador.";
-          return;
-        }
-      }
-
-      const card = [...lista.querySelectorAll(".depoimento")].find((item) => {
-        const nomeCard = item.querySelector("figcaption strong");
-        return (
-          nomeCard &&
-          normalizarTexto(nomeCard.textContent) === nomeNormalizado
-        );
-      });
-      if (card) card.remove();
-
-      mensagem.textContent =
-        card || indiceRemovido >= 0
-          ? "Comentário removido."
-          : "Nenhum comentário encontrado.";
-      limiteExibido = 3;
-      atualizarPagina();
-      formulario.reset();
-      contador.textContent = "0/160";
-      ajustarAlturaOpiniao();
-      return;
-    }
 
     if (!nome) {
       mensagem.textContent = "Digite seu nome.";
@@ -347,25 +304,29 @@ function iniciarDepoimentos(pagina) {
     }
 
     mensagem.textContent = "";
+    const botaoEnviar = formulario.querySelector('button[type="submit"]');
+    botaoEnviar.disabled = true;
     let foto;
     try {
       foto = await lerFoto(campoFoto.files[0]);
     } catch (erro) {
       mensagem.textContent = "Não foi possível ler a imagem selecionada.";
+      botaoEnviar.disabled = false;
       return;
     }
 
     const novo = { nome, nota: Number(nota.value), opiniao, foto };
-    const salvos = lerDepoimentos();
-    salvos.push(novo);
-    if (!salvarDepoimentos(salvos)) {
+    try {
+      await enviarDepoimento(novo);
+    } catch (erro) {
       mensagem.textContent =
-        "Não foi possível salvar o depoimento. Verifique o espaço disponível no navegador.";
+        erro.message || "Não foi possível salvar o depoimento.";
+      botaoEnviar.disabled = false;
       return;
     }
 
     limiteExibido = 3;
-    atualizarPagina();
+    await atualizarPagina();
     const card = lista.firstElementChild;
     if (card) {
       card.classList.add("depoimento_novo");
@@ -375,6 +336,7 @@ function iniciarDepoimentos(pagina) {
     formulario.reset();
     contador.textContent = "0/160";
     ajustarAlturaOpiniao();
+    botaoEnviar.disabled = false;
   });
 }
 
