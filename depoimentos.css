@@ -99,13 +99,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-<<<<<<< HEAD
   margin-bottom: 16px;
   padding: 0;
   background: #171340;
-=======
-  margin-bottom: 8px;
->>>>>>> bd3230b2c92d427e11f47bab77091a3babddd599
 }
 .visualizador_foto_logo {
   color: #f2f2f2;
@@ -116,10 +112,6 @@
   align-items: center;
   gap: 6px;
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> bd3230b2c92d427e11f47bab77091a3babddd599
 .visualizador_foto::backdrop {
   background: rgba(0, 0, 0, 0.85);
 }

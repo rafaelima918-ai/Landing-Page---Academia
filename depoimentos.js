@@ -216,7 +216,6 @@ function iniciarDepoimentos(pagina) {
     nomeFoto.textContent = "Nenhum arquivo escolhido";
   });
 
-<<<<<<< HEAD
   const visualizador = criarVisualizador();
   visualizador.fechar.addEventListener("click", () =>
     visualizador.dialog.close(),
@@ -226,49 +225,6 @@ function iniciarDepoimentos(pagina) {
   });
   visualizador.dialog.addEventListener("click", (evento) => {
     if (evento.target === visualizador.dialog) visualizador.dialog.close();
-=======
-  const visualizadorFoto = document.createElement("dialog");
-  visualizadorFoto.className = "visualizador_foto";
-  visualizadorFoto.setAttribute("aria-label", "Visualização ampliada da foto");
-
-  const cabecalhoVisualizador = document.createElement("div");
-  cabecalhoVisualizador.className = "visualizador_foto_cabecalho";
-
-  const marcaVisualizador = document.createElement("div");
-  marcaVisualizador.className = "logo visualizador_foto_logo";
-  marcaVisualizador.append("TITAN ");
-
-  const destaqueMarca = document.createElement("span");
-  destaqueMarca.textContent = "FIT";
-  marcaVisualizador.append(destaqueMarca);
-
-  const acoesVisualizador = document.createElement("div");
-  acoesVisualizador.className = "visualizador_foto_acoes";
-
-  const botaoFecharFoto = document.createElement("button");
-  botaoFecharFoto.className = "visualizador_foto_fechar";
-  botaoFecharFoto.type = "button";
-  botaoFecharFoto.setAttribute("aria-label", "Fechar visualização da foto");
-  botaoFecharFoto.textContent = "×";
-
-  acoesVisualizador.append(botaoFecharFoto);
-  cabecalhoVisualizador.append(marcaVisualizador, acoesVisualizador);
-
-  const imagemAmpliada = document.createElement("img");
-  const mensagemDownload = document.createElement("p");
-  mensagemDownload.className = "visualizador_foto_mensagem";
-  mensagemDownload.setAttribute("aria-live", "polite");
-  mensagemDownload.hidden = true;
-  visualizadorFoto.append(cabecalhoVisualizador, imagemAmpliada, mensagemDownload);
-  document.body.append(visualizadorFoto);
-
-  botaoFecharFoto.addEventListener("click", () => visualizadorFoto.close());
-  visualizadorFoto.addEventListener("keydown", (evento) => {
-    if (evento.key === "Escape") visualizadorFoto.close();
-  });
-  visualizadorFoto.addEventListener("click", (evento) => {
-    if (evento.target === visualizadorFoto) visualizadorFoto.close();
->>>>>>> bd3230b2c92d427e11f47bab77091a3babddd599
   });
 
   lista.addEventListener("click", (evento) => {
