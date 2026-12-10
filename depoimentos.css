@@ -104,11 +104,11 @@
   position: fixed;
   inset: 0;
   width: fit-content;
-  max-width: 90vw;
-  max-height: 90vh;
-  max-height: 90dvh;
+  max-width: 96vw;
+  max-height: 96vh;
+  max-height: 96dvh;
   margin: auto;
-  padding: 20px;
+  padding: 10px;
   overflow: auto;
   border: 1px solid #2a2560;
   border-radius: 14px;
@@ -121,7 +121,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 
 .visualizador_foto_logo {
@@ -144,8 +144,8 @@
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: calc(90vh - 100px);
-  max-height: calc(90dvh - 100px);
+  max-height: calc(96vh - 60px);
+  max-height: calc(96dvh - 60px);
   margin-inline: auto;
   border-radius: 8px;
   object-fit: contain;
