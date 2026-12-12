@@ -4,6 +4,17 @@
   margin: 0;
   padding: 0;
 }
+.container > nav.menu {
+  grid-row: 1;
+  z-index: 101;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  padding-inline: max(20px, calc((100% - 1120px) / 2));
+  overflow: visible;
+}
 .rolagem_pagina {
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
@@ -31,6 +42,28 @@
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
+.container {
+  display: grid;
+  width: 100%;
+  grid-template-areas:
+    "header"
+    "nav"
+    "main"
+    "footer";
+  grid-template-rows: 72px 0 auto auto;
+}
+.container > header {
+  grid-area: header;
+}
+.container > nav {
+  grid-area: nav;
+}
+.container > main {
+  grid-area: main;
+}
+.container > footer {
+  grid-area: footer;
+}
 img {
   max-width: 100%;
   display: block;
@@ -41,10 +74,6 @@ ul {
 a {
   color: inherit;
   text-decoration: none;
-}
-.conteiner {
-  width: min(1120px, 100% - 40px);
-  margin-inline: auto;
 }
 /* ===== TIPOGRAFIA: TÍTULOS E TEXTOS ===== */
 h1,
@@ -75,7 +104,8 @@ h3 {
   font-weight: 700;
 }
 .etiqueta {
-  display: inline-block;
+  display: grid;
+  justify-self: start;
   color: #c6ff00;
   font-size: 12px;
   font-weight: 600;
@@ -85,7 +115,8 @@ h3 {
 }
 /* ===== BOTÕES ===== */
 .botao {
-  display: inline-block;
+  display: grid;
+  place-items: center;
   background: #c6ff00;
   color: #171340;
   font-weight: 700;
@@ -156,17 +187,25 @@ h3 {
   transition:
     background 0.3s,
     box-shadow 0.3s;
+  display: grid;
+  grid-template-columns: minmax(20px, 1fr) minmax(0, 1120px) minmax(20px, 1fr);
+  align-items: center;
+  height: 72px;
 }
 .cabecalho_rolado {
   background: rgba(10, 8, 32, 0.92);
   backdrop-filter: blur(10px);
   box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
 }
-.conteudo_cabecalho {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 72px;
+.cabecalho .logo {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+}
+.cabecalho .botao_menu {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
 }
 .logo {
   font-size: 18px;
@@ -223,11 +262,13 @@ h3 {
 }
 /* ===== SUBMENU MODALIDADES ===== */
 .item_navegacao {
-  position: relative;
+  display: grid;
+  grid-template-rows: 44px;
 }
 .botao_modalidades {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   background: none;
   border: 0;
   font-family: inherit;
@@ -236,22 +277,23 @@ h3 {
 .seta_modalidades {
   width: 6.4px;
   height: 6.4px;
-  margin: -2.4px 0 0 8px;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
+  transform: translateY(-2.4px) rotate(45deg);
   transition: transform 0.25s;
 }
 .lista_modalidades {
-  position: absolute;
-  top: 100%;
-  left: 50%;
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: center;
+  align-self: start;
+  margin-top: 44px;
   z-index: 5;
   width: 272px;
   padding-top: 12px;
   opacity: 0;
   visibility: hidden;
-  transform: translate(-50%, 8px);
+  transform: translateY(8px);
   transition:
     opacity 0.25s,
     transform 0.25s,
@@ -287,20 +329,20 @@ h3 {
   .item_modalidades:has(:focus-visible) .lista_modalidades {
     opacity: 1;
     visibility: visible;
-    transform: translate(-50%, 0);
+    transform: translateY(0);
   }
   .seta_modalidades_aberta {
-    transform: rotate(-135deg);
+    transform: translateY(-2.4px) rotate(-135deg);
   }
 }
 @media (hover: hover) and (min-width: 601px) {
   .item_modalidades:hover .lista_modalidades {
     opacity: 1;
     visibility: visible;
-    transform: translate(-50%, 0);
+    transform: translateY(0);
   }
   .item_modalidades:hover .seta_modalidades {
-    transform: rotate(-135deg);
+    transform: translateY(-2.4px) rotate(-135deg);
   }
   .item_modalidades:hover .botao_modalidades {
     color: #c6ff00;
@@ -310,13 +352,33 @@ h3 {
 .apresentacao_academia {
   min-height: 100vh;
   min-height: 100svh;
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(20px, 1fr) minmax(0, 1120px) minmax(20px, 1fr);
+  grid-template-rows: repeat(5, auto);
+  align-content: center;
   padding: 110px 0 60px;
   background:
     linear-gradient(90deg, rgba(10, 8, 32, 0.95) 20%, rgba(10, 8, 32, 0.55)),
     url("https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1600&q=70")
       center / cover no-repeat;
+}
+.apresentacao_academia > :not(.imagem_mobile) {
+  grid-column: 2;
+}
+.apresentacao_academia > .etiqueta {
+  grid-row: 1;
+}
+.apresentacao_academia > h1 {
+  grid-row: 2;
+}
+.apresentacao_academia > .descricao_academia {
+  grid-row: 3;
+}
+.apresentacao_academia > .acoes_agendamento {
+  grid-row: 4;
+}
+.apresentacao_academia > .indicadores_academia {
+  grid-row: 5;
 }
 /* ===== IMAGEM MOBILE ===== */
 .imagem_mobile {
@@ -340,7 +402,8 @@ h3 {
   margin-top: 52px;
 }
 .indicadores_academia li {
-  text-align: center;
+  display: grid;
+  justify-items: center;
 }
 .indicadores_academia strong {
   display: block;
@@ -356,14 +419,22 @@ h3 {
 /* ===== SEÇÕES: ESTILO COMUM ===== */
 .secao {
   padding: 56px 0;
+  display: grid;
+  grid-template-columns: minmax(20px, 1fr) minmax(0, 1120px) minmax(20px, 1fr);
+}
+.secao > * {
+  grid-column: 2;
 }
 .secao_planos {
   background: #100d30;
 }
 .cabecalho_secao {
-  text-align: center;
+  display: grid;
+  justify-items: center;
   max-width: 620px;
-  margin: 0 auto 32px;
+  width: 100%;
+  justify-self: center;
+  margin-bottom: 32px;
 }
 .cabecalho_secao p {
   color: #a9a7c9;
@@ -374,9 +445,14 @@ h3 {
 /* ===== SOBRE: FOTO E TEXTO ===== */
 .sobre_academia {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
+  grid-template-columns: minmax(20px, 1fr) repeat(6, minmax(0, 1fr)) 56px repeat(6, minmax(0, 1fr)) minmax(20px, 1fr);
   align-items: center;
+}
+.sobre_academia > .foto_estrutura {
+  grid-column: 2 / span 6;
+}
+.sobre_academia > .historia_academia {
+  grid-column: 9 / span 6;
 }
 .foto_estrutura img {
   border-radius: 14px;
@@ -399,15 +475,14 @@ h3 {
   gap: 12px;
 }
 .diferenciais li {
-  padding-left: 30px;
-  position: relative;
+  display: grid;
+  grid-template-columns: 30px 1fr;
   font-weight: 500;
   font-size: 16px;
 }
 .diferenciais li::before {
   content: "✓";
-  position: absolute;
-  left: 0;
+  grid-column: 1;
   color: #c6ff00;
   font-weight: 700;
 }
@@ -419,10 +494,8 @@ h3 {
   align-items: stretch;
 }
 .plano {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items:flex-start;
+  display: grid;
+  grid-template-rows: 0 auto auto auto 1fr auto;
   background: #171340;
   border: 1px solid #2a2560;
   border-radius: 14px;
@@ -433,6 +506,7 @@ h3 {
 }
 .plano h3 {
   font-size: 20px;
+  grid-row: 2;
 }
 .plano_destaque {
   transform: scale(1.04);
@@ -449,10 +523,11 @@ h3 {
   }
 }
 .selo_plano {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
+  grid-row: 1;
+  grid-column: 1;
+  align-self: start;
+  justify-self: center;
+  transform: translateY(-50px);
   background: #c6ff00;
   color: #000000;
   font-size: 12px;
@@ -465,6 +540,7 @@ h3 {
   color: #a9a7c9;
   font-size: 14px;
   margin-top: 6px;
+  grid-row: 3;
 }
 .preco_plano {
   font-family: "Montserrat", sans-serif;
@@ -473,6 +549,7 @@ h3 {
   margin: 20px 0;
   color: #c6ff00;
   line-height: 1;
+  grid-row: 4;
 }
 .preco_plano small {
   font-size: 14px;
@@ -489,25 +566,34 @@ h3 {
   gap: 12px;
   margin-bottom: 30px;
   flex: 1;
+  grid-row: 5;
 }
 .plano li {
-  padding-left: 26px;
-  position: relative;
+  display: grid;
+  grid-template-columns: 26px 1fr;
   font-size: 14px;
 }
 .plano li::before {
   content: "✓";
-  position: absolute;
-  left: 0;
+  grid-column: 1;
   color: #c6ff00;
   font-weight: 700;
+}
+.plano > .botao {
+  grid-row: 6;
+  justify-self: start;
 }
 /* ===== CHAMADA FINAL ===== */
 .chamada {
   background: #c6ff00;
   color: #000000;
   padding: 38px 0;
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(20px, 1fr) minmax(0, 1120px) minmax(20px, 1fr);
+  justify-items: center;
+}
+.chamada > * {
+  grid-column: 2;
 }
 .chamada h2 {
   margin-bottom: 10px;
@@ -525,12 +611,18 @@ h3 {
 /* ===== LOCALIZAÇÃO: ENDEREÇO E MAPA ===== */
 .localizacao {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 48px;
+  grid-template-columns: minmax(20px, 1fr) repeat(5, minmax(0, 1fr)) 48px repeat(7, minmax(0, 1fr)) minmax(20px, 1fr);
   align-items: center;
 }
+.localizacao > .informacoes_localizacao {
+  grid-column: 2 / span 5;
+}
+.localizacao > .mapa_academia {
+  grid-column: 8 / span 7;
+}
 .informacoes_localizacao h2 {
-  text-align: center;
+  display: grid;
+  justify-items: center;
 }
 .lista_contatos {
   display: grid;
@@ -559,13 +651,19 @@ h3 {
 .rodape {
   border-top: 1px solid #1f1a4d;
   padding: 30px 0;
+  display: grid;
+  grid-template-columns: minmax(20px, 1fr) minmax(0, 1120px) minmax(20px, 1fr);
+  grid-template-rows: auto;
 }
-.conteudo_rodape {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+.rodape > * {
+  grid-column: 2;
+  grid-row: 1;
+}
+.rodape > .logo {
+  justify-self: start;
+}
+.rodape > p {
+  justify-self: end;
 }
 .rodape p {
   color: #a9a7c9;
@@ -638,7 +736,7 @@ h3 {
   .planos {
     grid-template-columns: minmax(0, 1fr);
     max-width: 460px;
-    margin-inline: auto;
+    justify-self: center;
   }
   .plano_destaque,
   .plano_destaque_visivel {
@@ -647,8 +745,12 @@ h3 {
 
   .sobre_academia,
   .localizacao {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+    grid-template-columns: minmax(20px, 1fr) minmax(0, 1120px) minmax(20px, 1fr);
+    row-gap: 36px;
+  }
+  .sobre_academia > *,
+  .localizacao > * {
+    grid-column: 2;
   }
   .foto_estrutura img {
     aspect-ratio: 16 / 10;
@@ -665,6 +767,9 @@ h3 {
   }
   .plano {
     padding: 32px 36px;
+  }
+  .selo_plano {
+    transform: translateY(-46px);
   }
 }
 @media (min-width: 601px) and (max-width: 768px) {
@@ -735,9 +840,6 @@ h3 {
     font-size: 18.4px;
   }
 
-  .conteudo_cabecalho {
-    gap: 20px;
-  }
   .logo {
     flex-shrink: 0;
     font-size: 24.8px;
@@ -776,7 +878,7 @@ h3 {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
     gap: clamp(18px, 2.3vw, 24px);
     max-width: min(920px, calc(100vw - 88px));
-    margin-inline: auto;
+    justify-self: center;
   }
   .plano {
     padding: clamp(32px, 4.2vw, 36px) clamp(28px, 3.5vw, 36px);
@@ -792,6 +894,7 @@ h3 {
   }
   .selo_plano {
     font-size: 13.6px;
+    transform: translateY(calc(-14px - clamp(32px, 4.2vw, 36px)));
   }
 }
 @media (min-width: 910px) and (max-width: 1100px) {
@@ -805,24 +908,25 @@ h3 {
 @media (max-width: 599px) {
   .imagem_mobile {
   display: block;
-  position: absolute;
-  inset: 0;
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
   width: 100%;
   height: 100%;
   object-fit: cover;
   z-index: 0;
 }
 .apresentacao_academia {
-  position: relative;
   min-height: 100svh;
   overflow: hidden;
 }
-.conteudo_apresentacao {
-  position: relative;
+.apresentacao_academia > :not(.imagem_mobile) {
   z-index: 1;
 }
-  .conteiner {
-    width: min(1120px, 100% - 32px);
+  .container {
+    grid-template-rows: 72px 0 auto auto;
+  }
+  .cabecalho {
+    grid-template-columns: 16px minmax(0, 1fr) 16px;
   }
 
   .botao_menu {
@@ -846,6 +950,13 @@ h3 {
     transition:
       transform 0.3s,
       visibility 0.3s;
+  }
+  .container > nav.menu {
+    height: auto;
+    align-items: stretch;
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: 8px 16px calc(24px + env(safe-area-inset-bottom, 0px));
   }
   .menu_aberto {
     transform: translateY(0);
@@ -875,6 +986,7 @@ h3 {
 
   .item_navegacao {
     width: 100%;
+    grid-template-rows: auto auto;
   }
   .botao_modalidades {
     display: flex;
@@ -884,6 +996,10 @@ h3 {
   }
   .lista_modalidades {
     position: static;
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: stretch;
+    margin-top: 0;
     width: auto;
     padding-top: 0;
     opacity: 1;
@@ -900,7 +1016,7 @@ h3 {
     max-height: 480px;
   }
   .seta_modalidades_aberta {
-    transform: rotate(-135deg);
+    transform: translateY(-2.4px) rotate(-135deg);
   }
   .grade_modalidades {
     display: grid;
@@ -995,6 +1111,9 @@ h3 {
   .plano {
     padding: 30px 22px;
   }
+  .selo_plano {
+    transform: translateY(-44px);
+  }
   .preco_plano {
     font-size: 41.6px;
     margin: 16px 0;
@@ -1015,9 +1134,12 @@ h3 {
   .mapa_academia iframe {
     height: 280px;
   }
-  .conteudo_rodape {
-    flex-direction: column;
-    text-align: center;
+  .rodape {
+    grid-template-rows: auto auto;
+  }
+  .rodape > * {
+    grid-row: auto;
+    justify-self: center;
   }
 
   .whatsapp_flutuante {
@@ -1028,8 +1150,8 @@ h3 {
 }
 /* MOBILE PEQUENO (ATÉ 380PX) */
 @media (max-width: 380px) {
-  .conteiner {
-    width: min(1120px, 100% - 28px);
+  .cabecalho {
+    grid-template-columns: 14px minmax(0, 1fr) 14px;
   }
   h1 {
     font-size: 30.4px;
@@ -1069,7 +1191,13 @@ h3 {
 /* ===== TELAS GRANDES: NOTEBOOK E MONITOR ===== */
 /* NOTEBOOK GRANDE (A PARTIR DE 1200PX) */
 @media (min-width: 1200px) {
-  .conteudo_cabecalho {
+  .container {
+    grid-template-rows: 80px 0 auto auto;
+  }
+  .cabecalho {
+    height: 80px;
+  }
+  .container > nav.menu {
     height: 80px;
   }
   .logo {
@@ -1090,6 +1218,7 @@ h3 {
 @media (width: 1032px) and (height: 1376px) {
   #sobre { padding: 32px 0; }
   .sobre_academia { grid-template-columns: 1fr; gap: 32px; }
+  .sobre_academia > * { grid-column: 1; }
   .foto_estrutura, .historia_academia { width: 100%; }
 }
 /* DESKTOP (1366X768 A 1920X1080): TIPOGRAFIA PADRONIZADA */
@@ -1215,26 +1344,25 @@ h3 {
 @media (min-width: 600px) and (max-width: 1032px) and (max-height: 1376px) {
   .imagem_mobile {
     display: block;
-    position: absolute;
-    inset: 0;
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
     width: 100%;
     height: 100%;
     object-fit: cover;
     z-index: 0;
   }
   .apresentacao_academia {
-    position: relative;
     min-height: 1000px;
     overflow: hidden;
   }
-  .conteudo_apresentacao {
-    position: relative;
+  .apresentacao_academia > :not(.imagem_mobile) {
     z-index: 1;
   }
-  .conteiner {
-    width: calc(100% - 48px);
+  .container {
+    grid-template-rows: 96px 0 auto auto;
   }
-  .conteudo_cabecalho {
+  .cabecalho {
+    grid-template-columns: 24px minmax(0, 1fr) 24px;
     height: 96px;
   }
   .logo {
@@ -1273,6 +1401,13 @@ h3 {
       transform 0.3s,
       visibility 0.3s;
   }
+  .container > nav.menu {
+    height: auto;
+    align-items: stretch;
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: 12px 22px 34px;
+  }
   .menu_aberto {
     transform: translateY(0);
     visibility: visible;
@@ -1303,18 +1438,25 @@ h3 {
     justify-content: space-between;
     width: 100%;
     min-height: 64px;
+    gap: 11px;
     text-align: left;
   }
   .item_navegacao {
     width: 100%;
+    grid-template-rows: auto auto;
   }
   .seta_modalidades {
     width: 9px;
     height: 9px;
-    margin: -3px 0 0 11px;
+    margin: 0;
+    transform: translateY(-3px) rotate(45deg);
   }
   .lista_modalidades {
     position: static;
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: stretch;
+    margin-top: 0;
     width: auto;
     padding-top: 0;
     opacity: 1;
@@ -1331,7 +1473,7 @@ h3 {
     max-height: 680px;
   }
   .seta_modalidades_aberta {
-    transform: rotate(-135deg);
+    transform: translateY(-3px) rotate(-135deg);
   }
   .grade_modalidades {
     display: grid;
@@ -1487,7 +1629,7 @@ h3 {
     padding-left: 36px;
   }
   .selo_plano {
-    top: -20px;
+    transform: translateY(-62px);
     padding: 7px 22px;
     font-size: 12px;
   }
@@ -1585,9 +1727,12 @@ h3 {
   .rodape p {
     font-size: 14px;
   }
-  .conteudo_rodape {
-    flex-direction: column;
-    text-align: center;
+  .rodape {
+    grid-template-rows: auto auto;
+  }
+  .rodape > * {
+    grid-row: auto;
+    justify-self: center;
   }
   .whatsapp_flutuante {
     right: 28px;
@@ -1609,9 +1754,9 @@ h3 {
 /* A PARTIR DE 1032X1376: FORMULÁRIO COM ESPAÇAMENTO INTERNO REDUZIDO */
 @media (min-width: 1032px) and (min-height: 1376px) {
   .pagina_academia .formulario_depoimento button[type="submit"] {
-    display: block;
+    display: grid;
     width: 60%;
-    margin-inline: auto;
+    justify-self: center;
   }
   .pagina_academia .formulario_depoimento {
     padding: 24px;
@@ -1646,8 +1791,8 @@ h3 {
 /* ABAIXO DE 1032X1376: BOTÃO ENVIAR COM 10% MENOS LARGURA */
 @media (max-width: 1031px), (width: 1032px) and (max-height: 1375px) {
   .pagina_academia .formulario_depoimento button[type="submit"] {
-    display: block;
+    display: grid;
     width: 90%;
-    margin-inline: auto;
+    justify-self: center;
   }
 }
